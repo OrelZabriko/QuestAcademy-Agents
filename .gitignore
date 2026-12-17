@@ -1,0 +1,7 @@
+instructions_and_data/
+.env
+node_modules/
+venv/
+.venv/
+__pycache__/
+.DS_Store
