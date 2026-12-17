@@ -1,0 +1,4 @@
+google-genai
+anthropic
+openai
+python-dotenv
