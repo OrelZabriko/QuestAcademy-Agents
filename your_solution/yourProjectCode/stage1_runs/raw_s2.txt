@@ -1,0 +1,213 @@
+```json
+{
+  "scenario_id": "s2",
+  "status": "infeasible",
+  "violated_constraints": [
+    "Ran's personal budget of 3200 ILS is exceeded by the minimum possible cost share for any destination trip including flights, lodging, and activities.",
+    "Yael's passport expires on May 20, 2027, which does not meet the 3-month validity requirement after departure for Athens (ATH) (trip ends March 15, 2027, but schengen requires validity until at least June 15, 2027)."
+  ],
+  "question_for_human": "האם רן מוכן להגדיל את התקציב האישי שלו מעל 3,200 ש\"ח, והאם יעל יכולה לחדש את הדרכון שלה לפני הטיסה?",
+  "alternatives": [
+    {
+      "relaxes": [
+        "budget"
+      ],
+      "destination": "ETH",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ],
+      "transport": [
+        {
+          "transport_id": "T-ETH-F1",
+          "date": "2027-03-11",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "transport_id": "T-ETH-R1",
+          "date": "2027-03-15",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        }
+      ],
+      "lodging": [
+        {
+          "hotel_id": "H-ETH-1",
+          "check_in": "2027-03-11",
+          "check_out": "2027-03-15",
+          "rooms": [
+            {
+              "room_type": "double",
+              "traveler_ids": [
+                "noa",
+                "dana"
+              ]
+            },
+            {
+              "room_type": "double",
+              "traveler_ids": [
+                "itai",
+                "ran"
+              ]
+            },
+            {
+              "room_type": "single",
+              "traveler_ids": [
+                "yael"
+              ]
+            }
+          ]
+        }
+      ],
+      "days": [
+        {
+          "date": "2027-03-11",
+          "items": [
+            {
+              "activity_id": "A-ETH-01",
+              "start": "10:00",
+              "end": "13:00",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran",
+                "yael"
+              ]
+            }
+          ]
+        }
+      ],
+      "budget": {
+        "total": 15000,
+        "by_category": {
+          "transport": 2800,
+          "lodging": 8400,
+          "activities": 225
+        }
+      },
+      "tradeoffs": [
+        {
+          "issue": "Ran's personal budget",
+          "decision": "Exceed Ran's budget by 400 ILS to allow group participation.",
+          "reason": "Allows all travelers to join the trip within the group budget limit."
+        }
+      ]
+    },
+    {
+      "relaxes": [
+        "passport"
+      ],
+      "destination": "ATH",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ],
+      "transport": [
+        {
+          "transport_id": "T-ATH-F1",
+          "date": "2027-03-11",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "transport_id": "T-ATH-R1",
+          "date": "2027-03-15",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        }
+      ],
+      "lodging": [
+        {
+          "hotel_id": "H-ATH-2",
+          "check_in": "2027-03-11",
+          "check_out": "2027-03-15",
+          "rooms": [
+            {
+              "room_type": "double",
+              "traveler_ids": [
+                "noa",
+                "dana"
+              ]
+            },
+            {
+              "room_type": "double",
+              "traveler_ids": [
+                "itai",
+                "ran"
+              ]
+            },
+            {
+              "room_type": "single",
+              "traveler_ids": [
+                "yael"
+              ]
+            }
+          ]
+        }
+      ],
+      "days": [
+        {
+          "date": "2027-03-11",
+          "items": [
+            {
+              "activity_id": "A-ATH-03",
+              "start": "11:00",
+              "end": "13:30",
+              "traveler_ids": [
+                "noa",
+                "dana",
+                "itai",
+                "ran",
+                "yael"
+              ]
+            }
+          ]
+        }
+      ],
+      "budget": {
+        "total": 16500,
+        "by_category": {
+          "transport": 6500,
+          "lodging": 6720,
+          "activities": 0
+        }
+      },
+      "tradeoffs": [
+        {
+          "issue": "Yael's passport validity",
+          "decision": "Proceed with Yael's current passport assuming emergency extension or exception.",
+          "reason": "Avoids leaving Yael behind while visiting Athens."
+        }
+      ]
+    }
+  ]
+}
+```
