@@ -1,6 +1,7 @@
-"""One function, ask(), that sends a prompt to Gemini, Claude or OpenAI."""
+"""ask() sends a prompt to Gemini, Claude or OpenAI. strip_fences() cleans the answer."""
 
 import os
+import re
 from pathlib import Path
 
 import anthropic
@@ -47,6 +48,13 @@ def ask(prompt: str, system: str = "", provider: str | None = None) -> str:
     if not answer:
         raise RuntimeError(f"{provider} ({model}) returned an empty answer.")
     return answer
+
+
+def strip_fences(text: str) -> str:
+    """Remove the ```json ... ``` wrapper that models often add around JSON."""
+    text = text.strip()
+    match = re.fullmatch(r"```(?:json)?\s*(.*?)\s*```", text, re.DOTALL | re.IGNORECASE)
+    return match.group(1) if match else text
 
 
 def _read_env(name: str, provider: str) -> str:

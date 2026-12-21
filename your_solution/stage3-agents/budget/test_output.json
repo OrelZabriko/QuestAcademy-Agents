@@ -1,20 +1,20 @@
 {
   "verdict": "VETO",
-  "reason": "group cost 32510.0 is over the budget 17000 by 15510.0; ran pays 6250.0, over the personal budget 4500 by 1750.0",
-  "total": 32510.0,
+  "reason": "group cost 29000.0 is over the budget 17000 by 12000.0; ran pays 5380.0, over the personal budget 4500 by 880.0",
+  "total": 29000.0,
   "by_category": {
     "transport": 14000,
     "lodging": 10000.0,
-    "activities": 6385,
+    "activities": 2875,
     "documents": 375,
     "local_transport": 1750
   },
   "per_traveler": {
-    "noa": 6250.0,
-    "dana": 6250.0,
-    "itai": 6380.0,
-    "ran": 6250.0,
-    "yael": 7380.0
+    "noa": 5380.0,
+    "dana": 5380.0,
+    "itai": 5930.0,
+    "ran": 5380.0,
+    "yael": 6930.0
   },
   "suggestions": [
     {
@@ -24,12 +24,19 @@
     {
       "change": "Replace T-LON-F1 with T-LON-F2",
       "saves_about": 500.0
+    },
+    {
+      "change": "Replace A-LON-07 with A-LON-03",
+      "saves_about": 460.0
+    },
+    {
+      "change": "Replace A-LON-05 with A-LON-02",
+      "saves_about": 275.0
     }
   ],
   "trace": [
-    "budget: VETO total 32510 > group 17000",
-    "budget: VETO ran 6250 > personal 4500",
-    "budget: dropped a suggestion: Replace T-LON-R2 with T-LON-R1: it does not save money",
-    "budget: 2 suggestions passed the checks"
+    "budget: VETO total 29000 > group 17000",
+    "budget: VETO ran 5380 > personal 4500",
+    "budget: 4 suggestions"
   ]
 }

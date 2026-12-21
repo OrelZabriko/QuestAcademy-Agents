@@ -7,11 +7,10 @@ The AI's answer is saved as it is, mistakes included. We do not fix or validate 
 
 import argparse
 import json
-import re
 from pathlib import Path
 
 from data_loader import INSTRUCTIONS_DIR, load_all, read_json
-from llm import ENV_VARS, ask
+from llm import ENV_VARS, ask, strip_fences
 
 HERE = Path(__file__).resolve().parent
 PROMPT_FILE = HERE / "prompts" / "single_agent.md"
@@ -34,13 +33,6 @@ def build_prompt(scenario_id: str) -> str:
         parts.append(f"# Data: {file_name}\n{to_text(content)}")
     parts.append(f"# trip_plan schema\n{to_text(read_json(SCHEMA_FILE))}")
     return "\n\n".join(parts)
-
-
-def strip_fences(text: str) -> str:
-    """Remove the ```json ... ``` wrapper that models often add around JSON."""
-    text = text.strip()
-    match = re.fullmatch(r"```(?:json)?\s*(.*?)\s*```", text, re.DOTALL | re.IGNORECASE)
-    return match.group(1) if match else text
 
 
 def main() -> None:

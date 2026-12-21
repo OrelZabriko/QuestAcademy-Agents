@@ -110,26 +110,11 @@
             ]
           },
           {
-            "activity_id": "A-LON-05",
-            "start": "13:30",
-            "end": "15:00",
-            "traveler_ids": [
-              "noa",
-              "dana",
-              "itai",
-              "ran",
-              "yael"
-            ]
-          },
-          {
             "activity_id": "A-LON-07",
             "start": "19:30",
             "end": "22:30",
             "traveler_ids": [
-              "noa",
-              "dana",
               "itai",
-              "ran",
               "yael"
             ]
           }
@@ -142,18 +127,6 @@
             "activity_id": "A-LON-02",
             "start": "10:00",
             "end": "13:00",
-            "traveler_ids": [
-              "noa",
-              "dana",
-              "itai",
-              "ran",
-              "yael"
-            ]
-          },
-          {
-            "activity_id": "A-LON-05",
-            "start": "13:30",
-            "end": "15:00",
             "traveler_ids": [
               "noa",
               "dana",
@@ -177,33 +150,9 @@
         "date": "2027-03-10",
         "items": [
           {
-            "activity_id": "A-LON-04",
-            "start": "09:00",
-            "end": "12:00",
-            "traveler_ids": [
-              "noa",
-              "dana",
-              "itai",
-              "ran",
-              "yael"
-            ]
-          },
-          {
-            "activity_id": "A-LON-05",
-            "start": "12:30",
-            "end": "14:00",
-            "traveler_ids": [
-              "noa",
-              "dana",
-              "itai",
-              "ran",
-              "yael"
-            ]
-          },
-          {
             "activity_id": "A-LON-10",
-            "start": "14:30",
-            "end": "17:30",
+            "start": "10:00",
+            "end": "13:00",
             "traveler_ids": [
               "noa",
               "dana",

@@ -1,35 +1,33 @@
 """The budget agent: checks what a plan costs, and suggests what to cut.
 
 The verdict (OK or VETO) and every number come from tools.py, not from the AI.
-The AI only picks which changes to suggest, and the code checks each one.
+The code finds every change that saves money, and the AI only chooses the best
+ones from that list. If the AI skips a kind of change, the code adds one.
 
 Run its test: python run_agent_test.py budget
 """
 
 import copy
 import json
-import re
 from pathlib import Path
 
 import llm
 import tools
 from data_loader import load_all
-from stage1_single_agent import strip_fences
 
 PROMPT_FILE = Path(__file__).resolve().parents[1] / "prompts" / "budget.md"
 
-# The only two kinds of change the AI may suggest (see prompts/budget.md)
-REPLACE = re.compile(r"\s*replace\s+([\w-]+)\s+with\s+([\w-]+)", re.IGNORECASE)
-REMOVE = re.compile(r"\s*remove\s+([\w-]+)", re.IGNORECASE)
+# The most suggestions we take from the AI. The code can add more, one for each
+# kind of change that the AI skipped.
+MAX_AI_SUGGESTIONS = 5
 
 # The lists that tools.candidates returns
 KINDS = ["outbound", "return", "hotels", "activities"]
 
-# What the AI needs to know about an option or a traveler. The rest is noise.
-OPTION_FIELDS = [
-    "id", "name", "category", "price_pp", "room_price_per_night", "steps", "vegetarian_ok",
-]
-TRAVELER_FIELDS = ["id", "personal_budget_ils", "max_steps", "dietary", "wishes"]
+# What the AI needs to know to choose. Steps and diet are not here, because the
+# code already removed the changes that do not fit the travelers.
+OPTION_FIELDS = ["id", "name", "category", "price_pp", "room_price_per_night", "quiet"]
+TRAVELER_FIELDS = ["id", "personal_budget_ils", "wishes"]
 
 
 def budget(state: dict) -> dict:
@@ -65,16 +63,18 @@ def budget(state: dict) -> dict:
     # And if part of the plan has no price, we cannot calculate what a change saves.
     if over and priced["ok"]:
         options = tools.candidates(plan["destination"], data["scenario"], data, relaxes)
-        try:
-            answers = _ask_ai(plan, data, cost, check["reason"], options)
-        except Exception as error:
-            # The veto is already decided, so an AI problem must not hide it.
-            # Only the error type is kept, because the message may have private details.
-            trace.append(f"budget: no suggestions, the AI call failed ({type(error).__name__})")
-        else:
-            suggestions, dropped = _check_suggestions(answers, plan, data, options)
-            trace += [f"budget: dropped a suggestion: {why}" for why in dropped]
-            trace.append(f"budget: {len(suggestions)} suggestions passed the checks")
+        changes = _find_changes(plan, data, options)
+        if changes:
+            answers = []
+            try:
+                answers = _ask_ai(plan, data, cost, check["reason"], options, changes)
+            except Exception as error:
+                # The veto is already decided, so an AI problem must not hide it.
+                # Only the error type is kept, because the message may have private details.
+                trace.append(f"budget: the AI call failed ({type(error).__name__})")
+            suggestions, notes = _choose(answers, changes)
+            trace += [f"budget: {note}" for note in notes]
+        trace.append(f"budget: {len(suggestions)} suggestions")
 
     return {
         "verdict": "VETO",
@@ -110,8 +110,45 @@ def _over_limits(cost: dict, scenario: dict, relaxes: list | None) -> list:
     return over
 
 
-def _ask_ai(plan: dict, data: dict, cost: dict, reason: str, options: dict) -> list:
-    """Ask the AI what to cut. Return its raw suggestions, not checked yet."""
+def _find_changes(plan: dict, data: dict, options: dict) -> dict:
+    """Find every single change that is possible and saves money.
+
+    A change replaces one ID with another of the same kind, or removes an activity.
+
+    Output: {"Replace <old> with <new>": {"kind", "old", "saves_about"}, ...}
+    """
+    kind_of = {item["id"]: kind for kind in KINDS for item in options[kind]}
+    total = tools.plan_cost(plan, data)["total"]
+
+    users = {}  # ID in the plan -> the travelers who use it
+    activity_ids = set()
+    for use, key, people in _uses(plan):
+        users.setdefault(use[key], set()).update(people)
+        if key == "activity_id":
+            activity_ids.add(use[key])
+
+    changes = {}
+    for old, people in users.items():
+        possible = []  # (text, new ID or None, kind)
+        if old in activity_ids:
+            possible.append((f"Remove {old}", None, "activities"))
+        kind = kind_of.get(old)  # None if it is not available on the trip dates
+        for item in options[kind] if kind else []:
+            if item["id"] != old and _can_use(item, kind, people, data):
+                possible.append((f"Replace {old} with {item['id']}", item["id"], kind))
+
+        for text, new, change_kind in possible:
+            after = tools.plan_cost(_apply(plan, old, new), data)
+            saving = round(total - after["total"], 2)
+            if after["ok"] and saving > 0:
+                changes[text] = {"kind": change_kind, "old": old, "saves_about": saving}
+    return changes
+
+
+def _ask_ai(
+    plan: dict, data: dict, cost: dict, reason: str, options: dict, changes: dict
+) -> list:
+    """Ask the AI to choose from the changes. Its answer is not checked yet."""
     scenario = data["scenario"]
 
     def pick(item, fields):
@@ -128,88 +165,73 @@ def _ask_ai(plan: dict, data: dict, cost: dict, reason: str, options: dict) -> l
         "candidates": {
             kind: [pick(item, OPTION_FIELDS) for item in options[kind]] for kind in KINDS
         },
+        "changes": [
+            {"change": text, "kind": info["kind"], "saves_about": info["saves_about"]}
+            for text, info in changes.items()
+        ],
     }
     # ensure_ascii=False keeps Hebrew readable
     answer = llm.ask(
         json.dumps(question, ensure_ascii=False),
         system=PROMPT_FILE.read_text(encoding="utf-8"),
     )
-    suggestions = json.loads(strip_fences(answer))["suggestions"]
+    suggestions = json.loads(llm.strip_fences(answer))["suggestions"]
     if not isinstance(suggestions, list):
         raise ValueError("suggestions is not a list")
     return suggestions
 
 
-def _check_suggestions(answers: list, plan: dict, data: dict, options: dict) -> tuple:
-    """Keep only the suggestions that are real and really save money.
+def _choose(answers: list, changes: dict) -> tuple:
+    """Check the AI's choices, and add the kinds of change that it skipped.
 
-    The text and the saving are written again by the code, so no number or free
-    text from the AI gets into the result.
+    Only a text that is exactly in changes is accepted, and the saving is taken
+    from there. So no ID, number or free text from the AI gets into the result.
 
-    Output: (good suggestions, biggest saving first; reasons for the dropped ones)
+    Output: (suggestions, biggest saving first; notes for the trace)
     """
-    good, dropped = {}, []  # good is {change: saving}, so duplicates disappear
+    chosen, notes = [], []
     for answer in answers:
         text = answer.get("change") if isinstance(answer, dict) else None
-        text = text if isinstance(text, str) else ""
-        replace, remove = REPLACE.match(text), REMOVE.match(text)
-        if replace:
-            old, new = replace.groups()
-            change = f"Replace {old} with {new}"
-            problem = _replace_problem(old, new, plan, data, options)
-        elif remove:
-            old, new = remove.group(1), None
-            change = f"Remove {old}"
-            in_plan = any(key == "activity_id" and use[key] == old for use, key, _ in _uses(plan))
-            problem = None if in_plan else f"{old} is not an activity in the plan"
+        text = text.strip() if isinstance(text, str) else None
+        if text not in changes:
+            notes.append("dropped an AI suggestion: it is not in the list of valid changes")
+        elif changes[text]["old"] in [changes[other]["old"] for other in chosen]:
+            notes.append(f"dropped {text}: there is already a change for the same ID")
+        elif len(chosen) == MAX_AI_SUGGESTIONS:
+            notes.append(f"dropped {text}: more than {MAX_AI_SUGGESTIONS} suggestions")
         else:
-            dropped.append("it is not in the form Replace or Remove")
-            continue
+            chosen.append(text)
 
-        if problem:
-            dropped.append(f"{change}: {problem}")
-            continue
-        before, after = tools.plan_cost(plan, data), tools.plan_cost(_apply(plan, old, new), data)
-        saving = round(before["total"] - after["total"], 2)
-        if not after["ok"]:
-            dropped.append(f"{change}: {after['reason']}")
-        elif saving <= 0:
-            dropped.append(f"{change}: it does not save money")
-        else:
-            good[change] = saving
+    # This also works when the AI call failed, because then every kind was skipped
+    for kind in KINDS:
+        texts = [text for text, info in changes.items() if info["kind"] == kind]
+        if texts and not any(text in chosen for text in texts):
+            # The code looks only at money. It does not know the travelers' wishes.
+            best = max(texts, key=lambda text: changes[text]["saves_about"])
+            chosen.append(best)
+            notes.append(f"the AI gave no valid change for {kind}, the code added: {best}")
 
-    by_saving = sorted(good.items(), key=lambda pair: pair[1], reverse=True)
-    return [{"change": change, "saves_about": saving} for change, saving in by_saving], dropped
+    chosen.sort(key=lambda text: changes[text]["saves_about"], reverse=True)
+    suggestions = [
+        {"change": text, "saves_about": changes[text]["saves_about"]} for text in chosen
+    ]
+    return suggestions, notes
 
 
-def _replace_problem(old: str, new: str, plan: dict, data: dict, options: dict) -> str | None:
-    """Say why old cannot be replaced with new, or None if it can."""
-    travelers = {t for use, key, people in _uses(plan) if use[key] == old for t in people}
-    if not travelers:
-        return f"{old} is not in the plan"
+def _can_use(item: dict, kind: str, traveler_ids: set, data: dict) -> bool:
+    """Check that these travelers can use a hotel or an activity (steps and diet).
 
-    # ID -> (which list it is in, the full item)
-    known = {item["id"]: (kind, item) for kind in KINDS for item in options[kind]}
-    if new not in known:
-        return f"{new} is not one of the candidates"
-    kind, item = known[new]
-    if old not in known or known[old][0] != kind:
-        return f"{old} and {new} are not the same kind"
-
-    # Do not suggest a place that some travelers cannot use: the accessibility
-    # agent would veto it, and the team has a limited number of rounds.
+    If not, the accessibility agent would veto it, and the number of rounds is limited.
+    """
     for traveler in data["scenario"]["travelers"]:
-        if traveler["id"] not in travelers:
+        if traveler["id"] not in traveler_ids:
             continue
-        checks = []
-        if kind in ("hotels", "activities"):
-            checks.append(tools.steps_ok(item, traveler, data))
-        if kind == "activities":
-            checks.append(tools.diet_ok(item, traveler, data))
-        for check in checks:
-            if not check["ok"]:
-                return check["reason"]
-    return None
+        # Transport has no steps, and only activities can be food
+        if kind in ("hotels", "activities") and not tools.steps_ok(item, traveler, data)["ok"]:
+            return False
+        if kind == "activities" and not tools.diet_ok(item, traveler, data)["ok"]:
+            return False
+    return True
 
 
 def _uses(plan: dict) -> list:
