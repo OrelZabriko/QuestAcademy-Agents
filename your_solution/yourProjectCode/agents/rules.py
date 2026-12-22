@@ -310,7 +310,9 @@ def _not_in_problems(explanation: str, problems: list, data: dict) -> list:
     ids = [item["id"] for name in item_files for item in data[name]]
     ids += list(data["rules.json"]["documents"]) + list(data["rules.json"]["destinations"])
     for id_ in ids:
-        whole = re.compile(rf"(?<![\w-]){re.escape(id_)}(?![\w-])")
+        # Only English letters and digits count as part of a longer word. Hebrew adds
+        # prefixes to an ID (a letter, with or without "-"), and it must be found then too.
+        whole = re.compile(rf"(?<![A-Za-z0-9]){re.escape(id_)}(?![A-Za-z0-9])")
         if whole.search(explanation) and not whole.search(given):
             invented.append(id_)
     return invented

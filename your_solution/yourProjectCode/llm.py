@@ -2,13 +2,15 @@
 
 import os
 import re
+import time
 from pathlib import Path
 
 import anthropic
+import openai
 from dotenv import load_dotenv
 from google import genai
+from google.genai import errors as genai_errors
 from google.genai import types
-from openai import OpenAI
 
 # Load the .env that sits next to this file, wherever the script is run from.
 # override=True: the values in .env win over variables already set on the computer.
@@ -21,11 +23,21 @@ ENV_VARS = {
     "openai": ("OPENAI_API_KEY", "OPENAI_MODEL"),
 }
 
+# How many seconds to wait after each failed try, when the error is temporary.
+# Two waits = up to 3 tries in total.
+WAITS = [10, 30]
+
+# Claude can also send an error in the middle of an answer. Then the HTTP status
+# is still 200, and only the error type says what happened.
+CLAUDE_TEMPORARY_TYPES = {"overloaded_error", "api_error", "rate_limit_error", "timeout_error"}
+
 
 def ask(prompt: str, system: str = "", provider: str | None = None) -> str:
     """Send one prompt and return the answer as text.
 
     provider: "gemini", "claude" or "openai". If not given, LLM_PROVIDER is used.
+    After a temporary server or rate-limit error it waits and tries again, up to
+    3 tries in total. Any other error is raised immediately.
     """
     provider = (provider or os.getenv("LLM_PROVIDER") or "").strip().lower()
     if provider not in ENV_VARS:
@@ -38,12 +50,19 @@ def ask(prompt: str, system: str = "", provider: str | None = None) -> str:
     api_key = _read_env(key_name, provider)
     model = _read_env(model_name, provider)
 
-    if provider == "gemini":
-        answer = _ask_gemini(prompt, system, api_key, model)
-    elif provider == "claude":
-        answer = _ask_claude(prompt, system, api_key, model)
-    else:
-        answer = _ask_openai(prompt, system, api_key, model)
+    ask_provider = {"gemini": _ask_gemini, "claude": _ask_claude, "openai": _ask_openai}[provider]
+    for wait in [*WAITS, None]:  # None = the last try, nothing to wait for
+        try:
+            answer = ask_provider(prompt, system, api_key, model)
+            break
+        except Exception as error:
+            if wait is None or not _is_temporary(error):
+                raise
+            print(
+                f"{provider} has a temporary problem ({type(error).__name__}), "
+                f"trying again in {wait} seconds..."
+            )
+            time.sleep(wait)
 
     if not answer:
         raise RuntimeError(f"{provider} ({model}) returned an empty answer.")
@@ -55,6 +74,24 @@ def strip_fences(text: str) -> str:
     text = text.strip()
     match = re.fullmatch(r"```(?:json)?\s*(.*?)\s*```", text, re.DOTALL | re.IGNORECASE)
     return match.group(1) if match else text
+
+
+def _is_temporary(error: Exception) -> bool:
+    """True for a server error (5xx) or a rate limit (429). Trying again can help."""
+    if isinstance(error, genai_errors.APIError):
+        status = error.code
+    elif isinstance(error, anthropic.APIStatusError):
+        if getattr(error, "type", None) in CLAUDE_TEMPORARY_TYPES:
+            return True
+        status = error.status_code
+    elif isinstance(error, openai.APIStatusError):
+        # OpenAI also sends 429 when there is no credit left. Waiting will not help.
+        if error.code == "insufficient_quota":
+            return False
+        status = error.status_code
+    else:
+        return False
+    return status == 429 or status >= 500
 
 
 def _read_env(name: str, provider: str) -> str:
@@ -79,7 +116,8 @@ def _ask_gemini(prompt: str, system: str, api_key: str, model: str) -> str | Non
 
 
 def _ask_claude(prompt: str, system: str, api_key: str, model: str) -> str:
-    client = anthropic.Anthropic(api_key=api_key)
+    # max_retries=0: ask() does the retries, so the library must not add its own
+    client = anthropic.Anthropic(api_key=api_key, max_retries=0)
     # Streaming avoids a timeout on long answers. We still wait for the full message.
     with client.messages.stream(
         model=model,
@@ -93,7 +131,8 @@ def _ask_claude(prompt: str, system: str, api_key: str, model: str) -> str:
 
 
 def _ask_openai(prompt: str, system: str, api_key: str, model: str) -> str:
-    client = OpenAI(api_key=api_key)
+    # max_retries=0: ask() does the retries, so the library must not add its own
+    client = openai.OpenAI(api_key=api_key, max_retries=0)
     response = client.responses.create(
         model=model,
         instructions=system or None,

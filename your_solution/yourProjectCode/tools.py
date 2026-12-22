@@ -605,6 +605,36 @@ def timing_ok(plan: dict, data: dict) -> dict:
     return _result(problems)
 
 
+def city_time(item: dict, data: dict) -> dict:
+    """Say when a flight or bus lets travelers start, or when it makes them stop.
+
+    It uses the same rules as timing_ok (transfer_min and the buffer), so a plan
+    that respects these times passes timing_ok.
+
+    Input: item = one full dict from transport.json, data.
+    Output: ok, reason, ready_at, leave_by ("HH:MM"). Only one of the two has a value:
+        ready_at for an outbound item: the travelers are in the city from this time.
+        leave_by for a return item: activities must end by this time.
+
+    Example: city_time(item, data)
+        -> {"ok": True, "reason": "OK", "ready_at": "13:30", "leave_by": None}
+    """
+    rules = data["rules.json"]
+    transfer = rules["destinations"][item["city"]]["transfer_min"]
+    if item["direction"] == "outbound":
+        ready_at = _to_clock(_to_minutes(item["arrive"]) + transfer)
+        return _result([], ready_at=ready_at, leave_by=None)
+
+    # The rule names start with the transport mode, see timing_ok
+    for name, buffer in rules["timing"].items():
+        if name.startswith(item["mode"]) and name.endswith("buffer_min"):
+            minutes = _to_minutes(item["depart"]) - buffer - transfer
+            return _result([], ready_at=None, leave_by=_to_clock(max(minutes, 0)))
+    return _result(
+        [f"no buffer rule for transport mode {item['mode']}"], ready_at=None, leave_by=None
+    )
+
+
 def destination_ok(
     destination: str, scenario: dict, data: dict, relaxes: list | None = None
 ) -> dict:

@@ -442,7 +442,9 @@ def _bad_reason(why, allowed_ids: set, data: dict) -> str | None:
     item_files = ("transport.json", "hotels.json", "activities.json")
     text = why
     for id_ in (item["id"] for name in item_files for item in data[name]):
-        whole = re.compile(rf"(?<![\w-]){re.escape(id_)}(?![\w-])")
+        # Only English letters and digits count as part of a longer word. Hebrew adds
+        # prefixes to an ID (a letter, with or without "-"), and it must be found then too.
+        whole = re.compile(rf"(?<![A-Za-z0-9]){re.escape(id_)}(?![A-Za-z0-9])")
         if whole.search(text):
             if id_ not in allowed_ids:
                 return f"it mentions {id_}"
