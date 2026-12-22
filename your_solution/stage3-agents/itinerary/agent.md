@@ -23,11 +23,16 @@
 - `tradeoffs`: רצונות של מטיילים שלא נענו, מה הוחלט ולמה.
 
 ## איך נבנית התוכנית
-1. הקוד מכין לכל יעד את האפשרויות: תחבורה, מלונות ופעילויות. לכל מלון ופעילות הוא מוסיף מי יכול להשתמש בהם, ולכל כרטיס מתי המטיילים מוכנים בעיר או עד מתי הם צריכים לצאת.
-2. ה-AI בוחר מהאפשרויות ומחזיר יעד, תחבורה, לינה, ימים ו-`tradeoffs`.
-3. הקוד בודק שהתשובה היא JSON תקין, במבנה הנכון ורק עם מזהים מהאפשרויות. אם לא, הוא פונה ל-AI פעם אחת נוספת עם השגיאות המדויקות. אם גם זה נכשל, `plan` הוא `null`.
-4. הקוד מוסיף את מה שיש לו תשובה מדויקת: מסמכי כניסה, עלות כוללת ועלות לפי קטגוריה.
-5. בסבב תיקון, ה-AI מקבל גם את התוכנית הקודמת, את העלות המדויקת שלה ואת הפסילות. הוא מתקן כל בעיה ומשנה כמה שפחות.
+1. הקוד מכין לכל יעד את האפשרויות, ולכל מלון ופעילות הוא מוסיף מי יכול להשתמש בהם:
+   - תחבורה: מתי המטיילים מוכנים בעיר, או עד מתי הם צריכים לצאת.
+   - מלונות: מחיר כל סוג חדר לכל השהות, ומחיר לאדם כשהחדר מלא.
+   - פעילויות לפי תאריך: רק מה שאפשרי באותו יום, עם שעת ההתחלה המוקדמת והמאוחרת ביותר. ביום הראשון ובאחרון אין פעילויות שאף כרטיס לא מאפשר.
+2. ה-AI בוחר מהאפשרויות ומחזיר יעד, תחבורה, לינה, ימים ו-`tradeoffs`. לכל פעילות הוא כותב רק שעת התחלה.
+3. הקוד בודק שהתשובה היא JSON תקין, במבנה הנכון, רק עם מזהים מהאפשרויות, ושכל פעילות אפשרית בתאריך שלה. אם לא, הוא פונה ל-AI פעם אחת נוספת עם השגיאות המדויקות. אם גם זה נכשל, `plan` הוא `null`.
+4. הקוד עושה את מה שיש לו תשובה מדויקת: מחשב מתי כל פעילות נגמרת, מסיר פעילות שמטייל קיבל פעמיים (חוץ מארוחות), ומוסיף מסמכי כניסה, עלות כוללת ועלות לפי קטגוריה.
+5. בסבב תיקון, ה-AI מקבל גם את התוכנית הקודמת, את העלות המדויקת שלה, את הסכום המדויק שהקבוצה וכל מטייל עם תקציב אישי צריכים לחסוך, ואת הפסילות. הוא מתקן כל בעיה ומשנה כמה שפחות.
+
+שעות ההתחלה, זמני הכרטיסים והתקציבים לא נבדקים כאן. את אלה בודקים הסוכנים האחרים.
 
 ## כלים ונתונים שמותר לו להשתמש בהם
 - `tools.candidates`: האפשרויות שקיימות ביעד בתאריכי הטיול.
@@ -38,7 +43,9 @@
 - נתונים מחבילת הנתונים בלבד.
 
 ## מה אסור לו (גבולות - Guardrails)
-- לא משתמש במזהה שלא ברשימת האפשרויות. תשובה כזאת לא מתקבלת.
+- לא משתמש במזהה שלא ברשימת האפשרויות, או בפעילות שלא אפשרית באותו תאריך. תשובה כזאת לא מתקבלת.
+- לא קובע מתי פעילות נגמרת: הקוד מחשב את זה לפי משך הפעילות.
+- לא נותן למטייל את אותה פעילות פעמיים, חוץ מארוחות: הקוד מסיר את המאוחרת ורושם זאת ב-`trace`.
 - לא קובע את העלות: הסכומים ב-`budget` מחושבים בקוד.
 - לא ממציא עובדות ב-`tradeoffs`: טקסט עם מספר או מזהה, או מטייל שלא קיים, נמחק ונרשם ב-`trace`.
 - לא מתעלם מפסילה: בסבב תיקון הוא חייב לטפל בכל בעיה.
@@ -49,7 +56,7 @@
 לא. הוא רק מציע תוכנית. סוכן התקציב, סוכן החוקים וסוכן הנגישות בודקים אותה, והפסילות חוזרות אליו דרך סוכן הנסיעות.
 
 ## הוראות לסוכן (הפרומפט)
-הפרומפט נמצא ב-`yourProjectCode/prompts/itinerary.md`. יחד איתו נשלח ל-AI אובייקט JSON עם המטיילים, התקציבים, התאריכים והאפשרויות. בסבב תיקון נוספים התוכנית הקודמת והפסילות.
+הפרומפט נמצא ב-`yourProjectCode/prompts/itinerary.md`. יחד איתו נשלח ל-AI אובייקט JSON עם המטיילים, התקציבים, התאריכים והאפשרויות. בסבב תיקון נוספים התוכנית הקודמת, העלות שלה, הסכומים שצריך לחסוך והפסילות.
 
 ```text
 You are the itinerary agent in a team that plans a group trip.
@@ -67,9 +74,15 @@ You get one JSON object with:
     and for local transport on all the days
   - outbound and return: tickets. ready_at = the time the travelers are ready in
     the city on the first day. leave_by = the time they must leave on the last day.
-  - hotels and activities: can_use = the only travelers who may use this place.
-    open_on = the dates and hours when an activity is open. A date that is not
-    there means closed. notes = extra facts about the place, sometimes in Hebrew.
+  - hotels: whole_stay_prices = what each room type costs for all the nights of the
+    trip. room = the whole room. per_person_when_full = what each person pays when
+    the room is full.
+  - activities_by_date: for each trip date, the only activities that are possible
+    on that date. earliest_start and latest_start = the activity must start between
+    these two hours on that date. On the first and last date they fit the earliest
+    arrival and the latest departure, so check also the traveler's own ticket.
+  - in hotels and activities: can_use = the only travelers who may use this place.
+    notes = extra facts about the place, sometimes in Hebrew.
 
 Rules you must keep:
 1. Use only IDs from the options of the destination you chose. Never invent an ID.
@@ -78,19 +91,23 @@ Rules you must keep:
 3. Give each traveler exactly one bed every night. check_out is the last date.
    Do not put more people in a room than room_types allows.
 4. Put a traveler in a hotel or an activity only if they are in its can_use.
-5. Plan each activity inside its open_on hours for that date, and for at least
-   duration_min minutes. Follow the "notes" of each activity too. For example, if
-   they give a fixed departure time, start exactly at that time.
-6. On the first date, start activities at ready_at or later. On the last date, end
-   them at leave_by or earlier. Use the times of each traveler's own ticket.
-7. A traveler cannot be in two activities at the same time.
+5. On each date use only activities from the list of that date, and start them from
+   earliest_start to latest_start. Follow the "notes" of each activity too. For
+   example, if they give a fixed departure time, start exactly at that time.
+   Write only "start". The code calculates the end: start + duration_min.
+6. On the first date, start activities at ready_at or later. On the last date, they
+   must end (start + duration_min) at leave_by or earlier. Use the times of each
+   traveler's own ticket.
+7. A traveler cannot be in two activities at the same time. The next activity can
+   start only when the one before it ends (start + duration_min).
 8. Stay inside the group budget and inside every personal budget. Only if relaxes
    has "budget" you may go over, but stay as close as you can.
 
 How to calculate the cost:
 - one traveler pays: fixed_cost_pp + both tickets + their part of the room + the
   price_pp of each of their activities
-- a room costs room_price_per_night for each night, and its guests share it equally
+- their part of the room is per_person_when_full if the room is full. A person who
+  is alone in a room pays all of it ("room"), also in a room for more people.
 - the group cost is the sum of all the travelers
 Before you choose a destination, check that its cheapest tickets, its cheapest
 rooms and its fixed_cost_pp fit the budgets. If they do not, choose another one.
@@ -114,7 +131,11 @@ Only if you get "previous_plan" and "feedback", this is a fix round:
 - Fix every problem in the feedback of every agent. "fix" and "suggestions" show
   how. You may fix a problem in another way, but you may not ignore it.
 - Change as little as possible. Keep everything that already works.
-- previous_cost is the exact cost of the previous plan. Use it for the budgets.
+- previous_cost is the exact cost of the previous plan. must_save is the exact amount
+  that the group and each traveler with a personal budget must save. 0 = nothing.
+  Choose changes that together save at least these amounts. If must_save is not
+  there, no saving is needed.
+- In previous_plan each activity also has "end". Do not write it in your answer.
 - Check that a fix does not break another rule.
 - Change the destination only if the problems cannot be fixed there, or if it is
   not in "destinations" anymore.
@@ -123,7 +144,8 @@ Only if you get "errors": your last answer (your_last_answer) was not valid.
 Return the whole plan again, with every error fixed.
 
 Before you return the plan, go over every activity in it, one by one, and check:
-- open_on on that exact date: is it open that day, for the whole planned time?
+- is it in the list of that exact date, and does it start from earliest_start to
+  latest_start?
 - ready_at on the first date and leave_by on the last date
 - can_use: is every traveler in the activity also in its can_use?
 - notes: does the plan follow them?
@@ -144,7 +166,7 @@ Return ONLY one JSON object in this format, with no other text:
   ],
   "days": [
     {"date": "YYYY-MM-DD", "items": [
-      {"activity_id": "<ID>", "start": "HH:MM", "end": "HH:MM", "traveler_ids": ["<traveler ID>"]}
+      {"activity_id": "<ID>", "start": "HH:MM", "traveler_ids": ["<traveler ID>"]}
     ]}
   ],
   "tradeoffs": [
@@ -152,3 +174,6 @@ Return ONLY one JSON object in this format, with no other text:
   ]
 }
 ```
+
+## מה למדתי
+לא כל סוכן צריך את אותו מודל. בניית מסלול דורשת לאזן הרבה אילוצים בבת אחת, ומודל קטן ומהיר תיקן בעיה אחת ויצר אחרת. עם אותו קוד ואותו פרומפט, מודל חזק יותר החזיר תוכנית תקינה כבר בניסיון הראשון. לכן כדאי לבדוק את המודל לפני שמשנים עוד קוד.

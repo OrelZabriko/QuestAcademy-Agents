@@ -6,7 +6,7 @@ Usage: python check_plan.py itinerary
 It reads the plan from your_solution/stage3-agents/<agent>/test_output.json and
 prints OK or VETO, with the reasons, for each checking agent.
 With --fix, a plan that got a VETO goes back to the itinerary agent for one fix
-round. Then the new plan is checked too, and the changes are printed.
+round. Then the new plan is checked too, and its changes and tradeoffs are printed.
 "relaxes", "destinations" and "traveler_ids" come from the agent's test_input.json.
 
 Note: on a VETO the checking agents also call the AI, like in a real run.
@@ -59,7 +59,11 @@ def _total(plan: dict):
 
 
 def _lines(plan: dict) -> list:
-    """Write a plan as short text lines, so two plans are easy to compare."""
+    """Write a plan as short text lines, so two plans are easy to compare.
+
+    Without the tradeoffs: the AI words them differently each time, and
+    print_tradeoffs shows them.
+    """
 
     def people(entry):
         # Sorted, so a different order of the same travelers is not a change
@@ -81,11 +85,6 @@ def _lines(plan: dict) -> list:
             )
     for document in plan.get("documents") or []:
         lines.append(f"document {document['doc_id']}: {people(document)}")
-    for tradeoff in plan.get("tradeoffs") or []:
-        lines.append(
-            f"tradeoff {tradeoff.get('traveler_id')}: {tradeoff['issue']} / "
-            f"{tradeoff['decision']} / {tradeoff['reason']}"
-        )
     return lines
 
 
@@ -100,6 +99,17 @@ def print_changes(old: dict, new: dict) -> None:
             print(f"  {sign} {line}")
     if not removed and not added:
         print("  nothing")
+
+
+def print_tradeoffs(plan: dict) -> None:
+    """Print the wishes that the plan does not give, with the decision and the reason."""
+    print("Tradeoffs in the new plan:")
+    for tradeoff in plan.get("tradeoffs") or []:
+        print(f"  {tradeoff.get('traveler_id')}:")
+        for field in ("issue", "decision", "reason"):
+            print(f"    {field}: {tradeoff[field]}")
+    if not plan.get("tradeoffs"):
+        print("  none")
 
 
 def main() -> None:
@@ -151,6 +161,8 @@ def main() -> None:
     check(new_plan, relaxes)
     print()
     print_changes(plan, new_plan)
+    print()
+    print_tradeoffs(new_plan)
 
 
 if __name__ == "__main__":
