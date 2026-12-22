@@ -382,6 +382,7 @@ def _ask_ai(swaps: list, data: dict) -> dict:
     answer = llm.ask(
         json.dumps(question, ensure_ascii=False),
         system=PROMPT_FILE.read_text(encoding="utf-8"),
+        agent="accessibility",
     )
     picks = json.loads(llm.strip_fences(answer))["picks"]
     if not isinstance(picks, list):

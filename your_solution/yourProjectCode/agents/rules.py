@@ -281,6 +281,7 @@ def _ask_ai(problems: list) -> str:
     answer = llm.ask(
         json.dumps({"problems": problems}, ensure_ascii=False),
         system=PROMPT_FILE.read_text(encoding="utf-8"),
+        agent="rules",
     )
     explanation = json.loads(llm.strip_fences(answer))["explanation"]
     if not isinstance(explanation, str) or not explanation.strip():

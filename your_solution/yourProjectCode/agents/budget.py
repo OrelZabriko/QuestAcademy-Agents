@@ -174,6 +174,7 @@ def _ask_ai(
     answer = llm.ask(
         json.dumps(question, ensure_ascii=False),
         system=PROMPT_FILE.read_text(encoding="utf-8"),
+        agent="budget",
     )
     suggestions = json.loads(llm.strip_fences(answer))["suggestions"]
     if not isinstance(suggestions, list):

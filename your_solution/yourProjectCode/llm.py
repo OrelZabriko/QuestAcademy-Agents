@@ -32,21 +32,36 @@ WAITS = [10, 30]
 CLAUDE_TEMPORARY_TYPES = {"overloaded_error", "api_error", "rate_limit_error", "timeout_error"}
 
 
-def ask(prompt: str, system: str = "", provider: str | None = None) -> str:
+def ask(
+    prompt: str, system: str = "", provider: str | None = None, agent: str | None = None
+) -> str:
     """Send one prompt and return the answer as text.
 
-    provider: "gemini", "claude" or "openai". If not given, LLM_PROVIDER is used.
+    provider: "gemini", "claude" or "openai". If not given, .env decides.
+    agent: the name of the agent that asks. Then .env can have settings only for it:
+        LLM_PROVIDER_<AGENT> is used before LLM_PROVIDER, and
+        LLM_MODEL_<AGENT> is used before the normal model of the provider.
+        Both are ignored if provider is given.
     After a temporary server or rate-limit error it waits and tries again, up to
     3 tries in total. Any other error is raised immediately.
     """
-    provider = (provider or os.getenv("LLM_PROVIDER") or "").strip().lower()
+    agent_model_name = None  # the variable with this agent's own model, if it has one
+    provider_name = "LLM_PROVIDER"
+    if not provider:
+        if agent and _env(f"LLM_PROVIDER_{agent.upper()}"):
+            provider_name = f"LLM_PROVIDER_{agent.upper()}"
+        if agent and _env(f"LLM_MODEL_{agent.upper()}"):
+            agent_model_name = f"LLM_MODEL_{agent.upper()}"
+        provider = _env(provider_name)
+    provider = provider.strip().lower()
     if provider not in ENV_VARS:
         raise ValueError(
-            f"Unknown provider '{provider}'. Set LLM_PROVIDER in .env to one of: "
+            f"Unknown provider '{provider}'. Set {provider_name} in .env to one of: "
             + ", ".join(ENV_VARS)
         )
 
     key_name, model_name = ENV_VARS[provider]
+    model_name = agent_model_name or model_name
     api_key = _read_env(key_name, provider)
     model = _read_env(model_name, provider)
 
@@ -94,9 +109,14 @@ def _is_temporary(error: Exception) -> bool:
     return status == 429 or status >= 500
 
 
+def _env(name: str) -> str:
+    """Read a variable. The result is empty if it is missing or has no value."""
+    return (os.getenv(name) or "").strip()
+
+
 def _read_env(name: str, provider: str) -> str:
     """Read a required variable, or stop with a clear message."""
-    value = (os.getenv(name) or "").strip()
+    value = _env(name)
     if not value:
         raise RuntimeError(
             f"{name} is missing. Add it to the .env file next to llm.py "

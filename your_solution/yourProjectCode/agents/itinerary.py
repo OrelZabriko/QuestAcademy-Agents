@@ -311,6 +311,7 @@ def _ask_ai(question: dict) -> str:
     return llm.ask(
         json.dumps(question, ensure_ascii=False),
         system=PROMPT_FILE.read_text(encoding="utf-8"),
+        agent="itinerary",
     )
 
 
@@ -378,32 +379,28 @@ def _remove_repeats(plan: dict, data: dict) -> list:
     Meals may repeat. An activity that nobody is left in is removed. It changes
     the plan itself.
 
-    Output: notes for the trace.
+    Output: notes for the trace: one line for everything that was removed, or none.
     """
     meals = {a["id"] for a in data["activities.json"] if a["category"] == FOOD}
-    first_time = {}  # (traveler, activity) -> the date they do it first
-    notes = []
+    done = set()  # (traveler, activity) pairs that are already in the trip
+    removed = []
     # In order of time, so the later one is removed also if the AI mixed the order
     for day in sorted(plan["days"], key=lambda day: day["date"]):
         for item in sorted(day["items"], key=lambda item: item["start"]):
             activity_id = item["activity_id"]
             if activity_id in meals:
                 continue
-            staying = []
+            staying, repeating = [], []
             for traveler_id in item["traveler_ids"]:
-                key = (traveler_id, activity_id)
-                if key in first_time:
-                    notes.append(
-                        f"removed {traveler_id} from {activity_id} on {day['date']}, "
-                        f"already planned on {first_time[key]}"
-                    )
-                else:
-                    first_time[key] = day["date"]
-                    staying.append(traveler_id)
+                repeats = (traveler_id, activity_id) in done
+                (repeating if repeats else staying).append(traveler_id)
+                done.add((traveler_id, activity_id))
             item["traveler_ids"] = staying
+            if repeating:
+                removed.append(f"{activity_id} on {day['date']} ({', '.join(repeating)})")
     for day in plan["days"]:
         day["items"] = [item for item in day["items"] if item["traveler_ids"]]
-    return notes
+    return [f"removed repeated activities: {'; '.join(removed)}"] if removed else []
 
 
 def _structure_errors(answer, options: dict, going: list) -> list:
