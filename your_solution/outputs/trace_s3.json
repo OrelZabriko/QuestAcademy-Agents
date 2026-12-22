@@ -9,43 +9,50 @@
   {
     "step": 2,
     "agent": "rules",
-    "action": "approve",
-    "summary": "יעדים מותרים: אילת, לונדון. יעדים פסולים: אתונה",
+    "action": "veto",
+    "summary": "פסילה של אתונה: passport of yael expires 2027-05-20, but ATH needs it valid until 2027-06-25",
     "round": 1
   },
   {
     "step": 3,
-    "agent": "itinerary",
-    "action": "propose",
-    "summary": "הצעה לטיול: אילת, עלות 18,025 ש\"ח",
+    "agent": "rules",
+    "action": "approve",
+    "summary": "יעדים מותרים: אילת, לונדון",
     "round": 1
   },
   {
     "step": 4,
+    "agent": "itinerary",
+    "action": "propose",
+    "summary": "הצעה לטיול: אילת, עלות 19,270 ש\"ח",
+    "round": 1
+  },
+  {
+    "step": 5,
     "agent": "rules",
     "action": "approve",
     "summary": "התוכנית עומדת בכל החוקים",
     "round": 1
   },
   {
-    "step": 5,
+    "step": 6,
     "agent": "budget",
     "action": "approve",
     "summary": "התוכנית בתוך התקציב",
     "round": 1
   },
   {
-    "step": 6,
+    "step": 7,
     "agent": "accessibility",
     "action": "approve",
     "summary": "כל מטייל יכול להשתתף בכל מה ששובץ לו",
     "round": 1
   },
   {
-    "step": 7,
+    "step": 8,
     "agent": "travel_agent",
     "action": "approve",
-    "summary": "כל הסוכנים אישרו, התוכנית מוכנה: אילת, עלות 18,025 ש\"ח",
+    "summary": "כל הסוכנים אישרו, התוכנית מוכנה: אילת, עלות 19,270 ש\"ח",
     "round": 1
   }
 ]

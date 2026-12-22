@@ -1,0 +1,261 @@
+[
+  {
+    "step": 1,
+    "agent": "travel_agent",
+    "action": "propose",
+    "summary": "פותח משימה ומחלק עבודה לסוכנים",
+    "round": 1
+  },
+  {
+    "step": 2,
+    "agent": "rules",
+    "action": "veto",
+    "summary": "פסילה של אילת: ETH is not abroad, but the scenario requires it",
+    "round": 1
+  },
+  {
+    "step": 3,
+    "agent": "rules",
+    "action": "veto",
+    "summary": "פסילה של אתונה: passport of yael expires 2027-05-20, but ATH needs it valid until 2027-06-11",
+    "round": 1
+  },
+  {
+    "step": 4,
+    "agent": "rules",
+    "action": "approve",
+    "summary": "יעדים מותרים: לונדון",
+    "round": 1
+  },
+  {
+    "step": 5,
+    "agent": "itinerary",
+    "action": "propose",
+    "summary": "הצעה לטיול: לונדון, עלות 21,305 ש\"ח",
+    "round": 1
+  },
+  {
+    "step": 6,
+    "agent": "rules",
+    "action": "approve",
+    "summary": "התוכנית עומדת בכל החוקים",
+    "round": 1
+  },
+  {
+    "step": 7,
+    "agent": "budget",
+    "action": "veto",
+    "summary": "פסילה: group cost 21305.0 is over the budget 17000 by 4305.0",
+    "round": 1
+  },
+  {
+    "step": 8,
+    "agent": "accessibility",
+    "action": "approve",
+    "summary": "כל מטייל יכול להשתתף בכל מה ששובץ לו",
+    "round": 1
+  },
+  {
+    "step": 9,
+    "agent": "travel_agent",
+    "action": "revise",
+    "summary": "מחזיר את התוכנית לתיקון, פסלו אותה: סוכן התקציב",
+    "round": 2
+  },
+  {
+    "step": 10,
+    "agent": "itinerary",
+    "action": "revise",
+    "summary": "תוכנית מתוקנת: לונדון, עלות 21,305 ש\"ח",
+    "round": 2
+  },
+  {
+    "step": 11,
+    "agent": "rules",
+    "action": "approve",
+    "summary": "התוכנית עומדת בכל החוקים",
+    "round": 2
+  },
+  {
+    "step": 12,
+    "agent": "budget",
+    "action": "veto",
+    "summary": "פסילה: group cost 21305.0 is over the budget 17000 by 4305.0",
+    "round": 2
+  },
+  {
+    "step": 13,
+    "agent": "accessibility",
+    "action": "approve",
+    "summary": "כל מטייל יכול להשתתף בכל מה ששובץ לו",
+    "round": 2
+  },
+  {
+    "step": 14,
+    "agent": "travel_agent",
+    "action": "revise",
+    "summary": "מחזיר את התוכנית לתיקון, פסלו אותה: סוכן התקציב",
+    "round": 3
+  },
+  {
+    "step": 15,
+    "agent": "itinerary",
+    "action": "revise",
+    "summary": "תוכנית מתוקנת: לונדון, עלות 21,305 ש\"ח",
+    "round": 3
+  },
+  {
+    "step": 16,
+    "agent": "rules",
+    "action": "approve",
+    "summary": "התוכנית עומדת בכל החוקים",
+    "round": 3
+  },
+  {
+    "step": 17,
+    "agent": "budget",
+    "action": "veto",
+    "summary": "פסילה: group cost 21305.0 is over the budget 17000 by 4305.0",
+    "round": 3
+  },
+  {
+    "step": 18,
+    "agent": "accessibility",
+    "action": "approve",
+    "summary": "כל מטייל יכול להשתתף בכל מה ששובץ לו",
+    "round": 3
+  },
+  {
+    "step": 19,
+    "agent": "travel_agent",
+    "action": "propose",
+    "summary": "חלופה 1 (ויתור על מגבלת התקציב): מחפש תוכנית. יעדים: לונדון",
+    "round": 1
+  },
+  {
+    "step": 20,
+    "agent": "itinerary",
+    "action": "propose",
+    "summary": "חלופה 1 (ויתור על מגבלת התקציב): הצעה לטיול: לונדון, עלות 23,380 ש\"ח",
+    "round": 1
+  },
+  {
+    "step": 21,
+    "agent": "rules",
+    "action": "approve",
+    "summary": "חלופה 1 (ויתור על מגבלת התקציב): התוכנית עומדת בכל החוקים",
+    "round": 1
+  },
+  {
+    "step": 22,
+    "agent": "budget",
+    "action": "approve",
+    "summary": "חלופה 1 (ויתור על מגבלת התקציב): אין בעיות, חוץ מהכלל שהחלופה מוותרת עליו",
+    "round": 1
+  },
+  {
+    "step": 23,
+    "agent": "accessibility",
+    "action": "approve",
+    "summary": "חלופה 1 (ויתור על מגבלת התקציב): כל מטייל יכול להשתתף בכל מה ששובץ לו",
+    "round": 1
+  },
+  {
+    "step": 24,
+    "agent": "travel_agent",
+    "action": "approve",
+    "summary": "חלופה 1 (ויתור על מגבלת התקציב): כל הסוכנים אישרו, התוכנית מוכנה: לונדון, עלות 23,380 ש\"ח",
+    "round": 1
+  },
+  {
+    "step": 25,
+    "agent": "travel_agent",
+    "action": "propose",
+    "summary": "חלופה 2 (ויתור על הדרישה לטיול בחו\"ל): מחפש תוכנית. יעדים: אילת",
+    "round": 1
+  },
+  {
+    "step": 26,
+    "agent": "itinerary",
+    "action": "propose",
+    "summary": "חלופה 2 (ויתור על הדרישה לטיול בחו\"ל): הצעה לטיול: אילת, עלות 16,635 ש\"ח",
+    "round": 1
+  },
+  {
+    "step": 27,
+    "agent": "rules",
+    "action": "approve",
+    "summary": "חלופה 2 (ויתור על הדרישה לטיול בחו\"ל): אין בעיות, חוץ מהכלל שהחלופה מוותרת עליו",
+    "round": 1
+  },
+  {
+    "step": 28,
+    "agent": "budget",
+    "action": "approve",
+    "summary": "חלופה 2 (ויתור על הדרישה לטיול בחו\"ל): התוכנית בתוך התקציב",
+    "round": 1
+  },
+  {
+    "step": 29,
+    "agent": "accessibility",
+    "action": "approve",
+    "summary": "חלופה 2 (ויתור על הדרישה לטיול בחו\"ל): כל מטייל יכול להשתתף בכל מה ששובץ לו",
+    "round": 1
+  },
+  {
+    "step": 30,
+    "agent": "travel_agent",
+    "action": "approve",
+    "summary": "חלופה 2 (ויתור על הדרישה לטיול בחו\"ל): כל הסוכנים אישרו, התוכנית מוכנה: אילת, עלות 16,635 ש\"ח",
+    "round": 1
+  },
+  {
+    "step": 31,
+    "agent": "travel_agent",
+    "action": "propose",
+    "summary": "חלופה 3 (ויתור על הדרישה שכולם נוסעים): מחפש תוכנית. יעדים: אתונה. לא נוסעים: יעל",
+    "round": 1
+  },
+  {
+    "step": 32,
+    "agent": "itinerary",
+    "action": "propose",
+    "summary": "חלופה 3 (ויתור על הדרישה שכולם נוסעים): הצעה לטיול: אתונה, עלות 14,480 ש\"ח",
+    "round": 1
+  },
+  {
+    "step": 33,
+    "agent": "rules",
+    "action": "approve",
+    "summary": "חלופה 3 (ויתור על הדרישה שכולם נוסעים): התוכנית עומדת בכל החוקים",
+    "round": 1
+  },
+  {
+    "step": 34,
+    "agent": "budget",
+    "action": "approve",
+    "summary": "חלופה 3 (ויתור על הדרישה שכולם נוסעים): התוכנית בתוך התקציב",
+    "round": 1
+  },
+  {
+    "step": 35,
+    "agent": "accessibility",
+    "action": "approve",
+    "summary": "חלופה 3 (ויתור על הדרישה שכולם נוסעים): אין בעיות, חוץ מהכלל שהחלופה מוותרת עליו",
+    "round": 1
+  },
+  {
+    "step": 36,
+    "agent": "travel_agent",
+    "action": "approve",
+    "summary": "חלופה 3 (ויתור על הדרישה שכולם נוסעים): כל הסוכנים אישרו, התוכנית מוכנה: אתונה, עלות 14,480 ש\"ח",
+    "round": 1
+  },
+  {
+    "step": 37,
+    "agent": "travel_agent",
+    "action": "escalate",
+    "summary": "האם לבחור בלונדון בעלות של 23380 שקלים שמוותרת על מגבלת התקציב, באילת בעלות של 16635 שקלים שמוותרת על הדרישה לטיול בחו\"ל, או באתונה בעלות של 14480 שקלים שמוותרת על הדרישה שכולם נוסעים ובה יעל נשארת בבית?",
+    "round": 1
+  }
+]

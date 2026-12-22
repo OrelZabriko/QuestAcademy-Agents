@@ -18,7 +18,8 @@ Rules:
    differences.
 4. Write only in Hebrew letters, without English words or IDs.
 5. Do not recommend an alternative. Ask one question: which one to choose.
-   It can be two or three short sentences, and it ends with one question mark.
+   It can be two or three short sentences, but write exactly one "?" in the whole
+   text, at the end. The other sentences end with a period.
 
 Return ONLY this JSON, with no other text:
 {"question": "<the Hebrew question>"}

@@ -64,6 +64,9 @@ How to make it a good trip:
     given. For every wish you could not give, write one tradeoff in short, simple
     Hebrew: issue = the wish, decision = what you did, reason = why. In these texts
     do not write numbers, prices or IDs. Use the travelers' names, not their IDs.
+    Use only facts that appear in the options. Do not describe a hotel or an activity
+    with details that are not written there (for example an elevator, a view or a
+    location). It is better to say less.
     If every wish was given, return an empty list.
 
 Only if you get "previous_plan" and "feedback", this is a fix round:

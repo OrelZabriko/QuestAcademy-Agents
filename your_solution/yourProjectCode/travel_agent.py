@@ -581,6 +581,8 @@ def _bad_question(question, facts: list) -> str | None:
     # Every ID in the data has English letters, and a Hebrew question needs none
     if re.search(r"[A-Za-z]", question):
         return "the AI's question has an ID or English words"
+    if question.count("?") != 1:
+        return "the AI's question does not have exactly one question mark"
     costs = {fact["total_cost_ils"] for fact in facts}
     for number in re.findall(r"\d+(?:,\d{3})*(?:\.\d+)?", question):
         if float(number.replace(",", "")) not in costs:
