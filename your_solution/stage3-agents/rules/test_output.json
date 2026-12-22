@@ -1,0 +1,41 @@
+{
+  "verdict": "VETO",
+  "reason": "A-ETH-08 is open 10:00-14:00 on fri, planned 15:00-17:00; A-ETH-06 is closed on sat (2027-03-13)",
+  "problems": [
+    {
+      "problem": "A-ETH-08 is open 10:00-14:00 on fri, planned 15:00-17:00",
+      "fix": "Move A-ETH-08 to a time when it is open, for at least 120 minutes. Open on the trip days: 2027-03-11 10:00-18:00, 2027-03-12 10:00-14:00, 2027-03-14 10:00-18:00, 2027-03-15 10:00-18:00."
+    },
+    {
+      "problem": "A-ETH-06 is closed on sat (2027-03-13)",
+      "fix": "Move A-ETH-06 to a time when it is open, for at least 90 minutes. Open on the trip days: 2027-03-11 12:00-22:00, 2027-03-12 12:00-15:00, 2027-03-14 12:00-22:00, 2027-03-15 12:00-22:00."
+    }
+  ],
+  "explanation": "הבעיה ב-A-ETH-08 היא שתוזמן 15:00-17:00 בעוד שבתאריך 2027-03-12 היא פתוחה 10:00-14:00, ולכן יש להעביר אותה לזמן שהיא פתוחה למשך 120 דקות לפחות (פתוחה בימים: 2027-03-11 10:00-18:00, 2027-03-12 10:00-14:00, 2027-03-14 10:00-18:00, 2027-03-15 10:00-18:00). הבעיה ב-A-ETH-06 היא שהיא סגורה ביום שבת (2027-03-13), ולכן יש להעביר אותה לזמן שהיא פתוחה למשך 90 דקות לפחות (פתוחה בימים: 2027-03-11 12:00-22:00, 2027-03-12 12:00-15:00, 2027-03-14 12:00-22:00, 2027-03-15 12:00-22:00).",
+  "destinations": {
+    "ETH": {
+      "allowed": true,
+      "reason": "OK",
+      "required_documents": []
+    },
+    "ATH": {
+      "allowed": false,
+      "reason": "passport of yael expires 2027-05-20, but ATH needs it valid until 2027-06-15",
+      "required_documents": []
+    },
+    "LON": {
+      "allowed": true,
+      "reason": "OK",
+      "required_documents": [
+        "DOC-UK-ETA"
+      ]
+    }
+  },
+  "trace": [
+    "rules: ETH allowed",
+    "rules: ATH not allowed: passport of yael expires 2027-05-20, but ATH needs it valid until 2027-06-15",
+    "rules: LON allowed (needs DOC-UK-ETA)",
+    "rules: VETO A-ETH-08 is open 10:00-14:00 on fri, planned 15:00-17:00",
+    "rules: VETO A-ETH-06 is closed on sat (2027-03-13)"
+  ]
+}
