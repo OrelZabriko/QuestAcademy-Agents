@@ -1,0 +1,51 @@
+[
+  {
+    "step": 1,
+    "agent": "travel_agent",
+    "action": "propose",
+    "summary": "פותח משימה ומחלק עבודה לסוכנים",
+    "round": 1
+  },
+  {
+    "step": 2,
+    "agent": "rules",
+    "action": "approve",
+    "summary": "יעדים מותרים: אילת, לונדון. יעדים פסולים: אתונה",
+    "round": 1
+  },
+  {
+    "step": 3,
+    "agent": "itinerary",
+    "action": "propose",
+    "summary": "הצעה לטיול: אילת, עלות 16,505 ש\"ח",
+    "round": 1
+  },
+  {
+    "step": 4,
+    "agent": "rules",
+    "action": "approve",
+    "summary": "התוכנית עומדת בכל החוקים",
+    "round": 1
+  },
+  {
+    "step": 5,
+    "agent": "budget",
+    "action": "approve",
+    "summary": "התוכנית בתוך התקציב",
+    "round": 1
+  },
+  {
+    "step": 6,
+    "agent": "accessibility",
+    "action": "approve",
+    "summary": "כל מטייל יכול להשתתף בכל מה ששובץ לו",
+    "round": 1
+  },
+  {
+    "step": 7,
+    "agent": "travel_agent",
+    "action": "approve",
+    "summary": "כל הסוכנים אישרו, התוכנית מוכנה: אילת, עלות 16,505 ש\"ח",
+    "round": 1
+  }
+]
