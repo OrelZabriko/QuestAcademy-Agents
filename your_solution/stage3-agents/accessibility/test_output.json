@@ -1,0 +1,40 @@
+{
+  "verdict": "VETO",
+  "reason": "H-ETH-3 has 24 steps, dana can do 10; A-ETH-05 does not fit the vegetarian diet of itai; yael is in A-ETH-07 and A-ETH-10 at the same time on 2027-03-13; A-ETH-08 ends 2027-03-15 17:00, but noa must leave by 2027-03-15 16:00",
+  "problems": [
+    {
+      "problem": "H-ETH-3 has 24 steps, dana can do 10",
+      "fix": "Replace H-ETH-3 with one of: H-ETH-1, H-ETH-2 (they fit dana)."
+    },
+    {
+      "problem": "A-ETH-05 does not fit the vegetarian diet of itai",
+      "fix": "Replace A-ETH-05 on 2027-03-14 with one of: A-ETH-06 (they fit noa, dana, itai, ran, yael and are open that day). Or remove itai from A-ETH-05 on 2027-03-14."
+    },
+    {
+      "problem": "yael is in A-ETH-07 and A-ETH-10 at the same time on 2027-03-13",
+      "fix": "Remove yael from A-ETH-07 or from A-ETH-10 on 2027-03-13, or move A-ETH-10 for yael to start at 23:30 or later (when A-ETH-07 ends)."
+    },
+    {
+      "problem": "A-ETH-08 ends 2027-03-15 17:00, but noa must leave by 2027-03-15 16:00",
+      "fix": "Move A-ETH-08 for noa on 2027-03-15 to end by 2027-03-15 16:00 or earlier, or remove noa from it."
+    }
+  ],
+  "suggestions": [
+    {
+      "change": "Replace H-ETH-3 with H-ETH-1 for dana",
+      "why": "המלון מתאים למגבלת המדרגות של דנה."
+    },
+    {
+      "change": "Replace A-ETH-05 with A-ETH-06 on 2027-03-14",
+      "why": "המסעדה מתאימה לתזונה הצמחונית של איתי."
+    }
+  ],
+  "trace": [
+    "accessibility: VETO H-ETH-3 has 24 steps, dana can do 10",
+    "accessibility: VETO A-ETH-05 does not fit the vegetarian diet of itai",
+    "accessibility: VETO yael is in A-ETH-07 and A-ETH-10 at the same time on 2027-03-13",
+    "accessibility: VETO A-ETH-08 ends 2027-03-15 17:00, but noa must leave by 2027-03-15 16:00",
+    "accessibility: suggest Replace H-ETH-3 with H-ETH-1 for dana",
+    "accessibility: suggest Replace A-ETH-05 with A-ETH-06 on 2027-03-14"
+  ]
+}
