@@ -33,10 +33,15 @@ def rules(state: dict) -> dict:
 
     Input: state with "scenario_id", and optional "plan" (a trip_plan dict) and
         "relaxes" (alternative["relaxes"], passed to tools.destination_ok).
+        If relaxes has "passport", passports are not checked. Entry documents
+        are still required.
     Output: verdict ("OK" or "VETO"), destinations, trace.
-        destinations = {code: {"allowed", "reason", "required_documents"}} for
-        every destination in the scenario. A missing document does not ban a
-        destination, it is only listed in required_documents.
+        destinations = {code: {"allowed", "reason", "required_documents",
+        "blocked_travelers"}} for every destination in the scenario.
+        A missing document does not ban a destination, it is only listed in
+        required_documents. blocked_travelers = the travelers whose passport is
+        not valid there. It is filled also when "passport" is relaxed, so the
+        travel agent knows who is affected.
         A VETO also has reason, problems [{"problem", "fix"}] and explanation.
 
     Without a plan: OK if at least one destination is allowed.
@@ -141,23 +146,32 @@ def _documents_and_passport(
 def _check_destinations(data: dict, relaxes: list | None) -> dict:
     """Check every destination of the scenario for the whole group.
 
-    Not allowed: tools.destination_ok fails, or a passport is not valid there.
+    Not allowed: tools.destination_ok fails, or a passport is not valid there
+    (unless "passport" is in relaxes).
     """
     scenario = data["scenario"]
+    check_passports = "passport" not in (relaxes or [])
     destinations = {}
     for code in scenario["destinations_allowed"]:
         problems = _pieces(tools.destination_ok(code, scenario, data, relaxes))
-        required = []
+        # For an unknown destination doc_needed also says the passport is not ok,
+        # but destination_ok already reports it, so nobody is "blocked" there
+        known = code in data["rules.json"]["destinations"]
+        required, blocked = [], []
         for traveler in scenario["travelers"]:
             passport, missing = _documents_and_passport(traveler, code, data)
-            if passport:
-                problems += passport.split("; ")
+            if passport and known:
+                # Listed even when passports are relaxed, so the travel agent knows
+                blocked.append(traveler["id"])
+                if check_passports:
+                    problems += passport.split("; ")
             required += missing
         problems = list(dict.fromkeys(problems))
         destinations[code] = {
             "allowed": not problems,
             "reason": "; ".join(problems) or "OK",
             "required_documents": list(dict.fromkeys(required)),
+            "blocked_travelers": blocked,
         }
     return destinations
 
@@ -195,7 +209,8 @@ def _check_plan(plan: dict, data: dict, relaxes: list | None, allowed: list) -> 
         passport, missing = _documents_and_passport(
             traveler, destination, data, plan.get("documents")
         )
-        if passport:
+        # Entry documents are still required when passports are relaxed
+        if passport and "passport" not in (relaxes or []):
             add(passport, other_places)
         for doc_id in missing:
             add(
