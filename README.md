@@ -4,6 +4,6 @@
 
 **באיזה כלי ומודל:** Python עם LangGraph. סוכן המסלול משתמש ב-Claude Sonnet 5.5, ושאר הסוכנים ב-Gemini 2.5 Flash. הקוד, ולא ה-AI, מחשב עלויות ובודק את הכללים.
 
-**איך מריצים:** מתקינים עם `pip install -r requirements.txt`, מעתיקים את `.env.example` ל-`.env` וממלאים מפתחות, ומריצים `python main.py s1 s2 s3 s4` מתוך `your_solution/yourProjectCode` (אפשר גם תרחיש אחד). ההוראות המלאות נמצאות [ב-README של הקוד](your_solution/yourProjectCode/README.md).
+**איך מריצים:** מתקינים עם `pip install -r requirements.txt` (הגרסאות בקובץ קבועות, כדי שיותקנו אותן ספריות שאיתן בדקתי את הפרויקט), מעתיקים את `.env.example` ל-`.env` וממלאים מפתחות, ומריצים `python main.py s1 s2 s3 s4` מתוך `your_solution/yourProjectCode` (אפשר גם תרחיש אחד). ההוראות המלאות ל-Windows, Mac ו-Linux נמצאות [ב-README של הקוד](your_solution/yourProjectCode/README.md).
 
 **איפה התוצאות:** התוכניות ויומני הריצה של 4 התרחישים נמצאים ב-[`your_solution/outputs`](your_solution/outputs).
