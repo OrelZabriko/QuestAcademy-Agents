@@ -1,0 +1,93 @@
+[
+  {
+    "step": 1,
+    "agent": "travel_agent",
+    "action": "propose",
+    "summary": "פותח משימה ומחלק עבודה לסוכנים",
+    "round": 1
+  },
+  {
+    "step": 2,
+    "agent": "rules",
+    "action": "veto",
+    "summary": "פסילה של אתונה: passport of yael expires 2027-05-20, but ATH needs it valid until 2027-06-15",
+    "round": 1
+  },
+  {
+    "step": 3,
+    "agent": "rules",
+    "action": "approve",
+    "summary": "יעדים מותרים: אילת, לונדון",
+    "round": 1
+  },
+  {
+    "step": 4,
+    "agent": "itinerary",
+    "action": "propose",
+    "summary": "הצעה לטיול: אילת, עלות 18,525 ש\"ח",
+    "round": 1
+  },
+  {
+    "step": 5,
+    "agent": "rules",
+    "action": "veto",
+    "summary": "פסילה: A-ETH-06 is closed on sat (2027-03-13)",
+    "round": 1
+  },
+  {
+    "step": 6,
+    "agent": "budget",
+    "action": "veto",
+    "summary": "פסילה: group cost 18525.0 is over the budget 17500 by 1025.0",
+    "round": 1
+  },
+  {
+    "step": 7,
+    "agent": "accessibility",
+    "action": "veto",
+    "summary": "פסילה: H-ETH-3 has 24 steps, dana can do 10; A-ETH-05 does not fit the vegetarian diet of itai",
+    "round": 1
+  },
+  {
+    "step": 8,
+    "agent": "travel_agent",
+    "action": "revise",
+    "summary": "מחזיר את התוכנית לתיקון, פסלו אותה: סוכן החוקים, סוכן התקציב, סוכן הנגישות",
+    "round": 2
+  },
+  {
+    "step": 9,
+    "agent": "itinerary",
+    "action": "revise",
+    "summary": "תוכנית מתוקנת: אילת, עלות 15,625 ש\"ח",
+    "round": 2
+  },
+  {
+    "step": 10,
+    "agent": "rules",
+    "action": "approve",
+    "summary": "התוכנית עומדת בכל החוקים",
+    "round": 2
+  },
+  {
+    "step": 11,
+    "agent": "budget",
+    "action": "approve",
+    "summary": "התוכנית בתוך התקציב",
+    "round": 2
+  },
+  {
+    "step": 12,
+    "agent": "accessibility",
+    "action": "approve",
+    "summary": "כל מטייל יכול להשתתף בכל מה ששובץ לו",
+    "round": 2
+  },
+  {
+    "step": 13,
+    "agent": "travel_agent",
+    "action": "approve",
+    "summary": "כל הסוכנים אישרו, התוכנית מוכנה: אילת, עלות 15,625 ש\"ח",
+    "round": 2
+  }
+]
