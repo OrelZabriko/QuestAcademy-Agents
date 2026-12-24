@@ -13,6 +13,8 @@
 ## הוראות (הפרומפט המלא)
 הפרומפט נמצא גם בקובץ `yourProjectCode/prompts/travel_agent.md`:
 
+<div dir="ltr">
+
 ```text
 You are the travel agent. You manage a team that plans a group trip.
 No plan keeps all the rules, so the trip organizer must choose between
@@ -40,6 +42,9 @@ Rules:
 Return ONLY this JSON, with no other text:
 {"question": "<the Hebrew question>"}
 ```
+
+</div>
+
 
 ## סדר עבודה ותלויות
 

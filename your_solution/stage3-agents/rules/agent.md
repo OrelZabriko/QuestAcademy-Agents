@@ -57,6 +57,8 @@
 ## הוראות לסוכן (הפרומפט)
 הפרומפט נמצא ב-`yourProjectCode/prompts/rules.md`. יחד איתו נשלח ל-AI אובייקט JSON עם רשימת הבעיות והתיקונים.
 
+<div dir="ltr">
+
 ```text
 You are the rules agent in a team that plans a group trip.
 The code found problems with the rules of the trip: destinations, passports,
@@ -74,6 +76,9 @@ Rules:
 Return ONLY this JSON, with no other text:
 {"explanation": "<the Hebrew text>"}
 ```
+
+</div>
+
 
 ## מה למדתי
 הקוד קובע אם חוק נשבר, כי יש לזה תשובה מדויקת, וה-AI רק מסביר. בנוסף, כל פסילה צריכה לכלול הצעה לתיקון, כדי שסוכן המסלול לא יצטרך לנחש.

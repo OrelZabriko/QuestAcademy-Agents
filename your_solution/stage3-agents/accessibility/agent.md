@@ -67,6 +67,8 @@
 ## הוראות לסוכן (הפרומפט)
 הפרומפט נמצא ב-`yourProjectCode/prompts/accessibility.md`. יחד איתו נשלח ל-AI אובייקט JSON עם רצונות המטיילים, הבעיות ורשימות ההחלפה.
 
+<div dir="ltr">
+
 ```text
 You are the accessibility agent in a team that plans a group trip.
 The code found hotels or activities that some travelers cannot use, because of
@@ -90,6 +92,9 @@ Rules:
 Return ONLY this JSON, with no other text:
 {"picks": [{"number": 1, "id": "<an id from the options>", "why": "<Hebrew sentence>"}]}
 ```
+
+</div>
+
 
 ## מה למדתי
 גם כשה-AI בוחר נכון, ההסבר שלו יכול להיות לא נכון. הקוד יכול לבדוק מזהים ומספרים, אבל לא את המשמעות של משפט. לכן הגבלתי את ה-AI להסביר רק איזה צורך של המטיילים נענה, בלי השוואות ובלי מחירים.

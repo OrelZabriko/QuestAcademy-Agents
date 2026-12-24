@@ -23,6 +23,8 @@
 
 Windows, ב-PowerShell:
 
+<div dir="ltr">
+
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -31,7 +33,12 @@ cd your_solution\yourProjectCode
 copy .env.example .env
 ```
 
+</div>
+
+
 Windows, ב-CMD:
+
+<div dir="ltr">
 
 ```bat
 python -m venv .venv
@@ -41,7 +48,12 @@ cd your_solution\yourProjectCode
 copy .env.example .env
 ```
 
+</div>
+
+
 Mac או Linux:
+
+<div dir="ltr">
 
 ```bash
 python3 -m venv .venv
@@ -50,6 +62,9 @@ pip install -r requirements.txt
 cd your_solution/yourProjectCode
 cp .env.example .env
 ```
+
+</div>
+
 
 אם PowerShell חוסם את `Activate.ps1`, מריצים קודם `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`.
 
@@ -62,17 +77,28 @@ cp .env.example .env
 
 כדי לבדוק את הקבצים בלי AI ובלי עלות:
 
+<div dir="ltr">
+
 ```
 python ../../instructions_and_data/selfValidationTool/validate.py
 ```
+
+</div>
+
 
 ## דף הטיול, והבחירה של נועה
 שתי תוספות שקוראות את התוצאות השמורות ב-`outputs`. הן לא קוראות ל-AI, לא צריכות מפתחות, לא עולות כסף ולא משנות את התוצאות הרשמיות. מריצים אותן מתוך `your_solution/yourProjectCode`.
 
 ### `report.py`: התוצאה כדף אינטרנט
+
+<div dir="ltr">
+
 ```
 python report.py s1 s2 s3 s4
 ```
+
+</div>
+
 
 אפשר גם תרחיש אחד, למשל `python report.py s2`. לכל תרחיש נוצר קובץ `pages/trip_<id>.html`, שפותחים בלחיצה כפולה. מה רואים בדף:
 - הטיול יום אחרי יום, עם שמות, שעות ומחירים מקובצי הנתונים

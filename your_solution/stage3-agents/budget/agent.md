@@ -54,6 +54,8 @@
 ## הוראות לסוכן (הפרומפט)
 הפרומפט נמצא ב-`yourProjectCode/prompts/budget.md`. יחד איתו נשלח ל-AI אובייקט JSON עם פירוט העלויות, המגבלות, התוכנית, האפשרויות ורשימת השינויים שמותר לבחור מהם.
 
+<div dir="ltr">
+
 ```text
 You are the budget agent in a team that plans a group trip.
 The plan you get costs too much. Choose the best ways to make it cheaper.
@@ -84,6 +86,9 @@ Return ONLY this JSON, with no other text:
 
 Copy saves_about from the same change.
 ```
+
+</div>
+
 
 ## מה למדתי
 כשה-AI חיפש לבד מה לקצץ, התוצאות לא היו עקביות: לפעמים הוא דילג על סוג שלם של הוצאות, ולפעמים הציע שינוי שמפר אילוץ של מטייל. כשהקוד מכין רשימה של שינויים תקינים וה-AI רק בוחר מתוכה, ההצעות אמינות.
