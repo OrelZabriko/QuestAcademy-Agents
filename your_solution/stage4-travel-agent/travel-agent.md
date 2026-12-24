@@ -1,3 +1,5 @@
+<div dir="rtl">
+
 # סוכן הנסיעות (Orchestrator)
 
 ## תפקיד
@@ -72,3 +74,5 @@ Return ONLY this JSON, with no other text:
 | `revise` | החזרה לתיקון, או תוכנית מתוקנת |
 | `approve` | אישור |
 | `escalate` | פנייה לנועה עם שאלה |
+
+</div>

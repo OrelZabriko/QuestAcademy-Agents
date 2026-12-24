@@ -1,3 +1,5 @@
+<div dir="rtl">
+
 # The Trip Quest
 
 **מה בניתי:** צוות של 5 סוכנים שמתכנן טיול קבוצתי ל-5 אנשים: סוכן נסיעות שמנהל, וסוכני חוקים, מסלול, תקציב ונגישות. אם אין תוכנית שעומדת בכל הכללים, הצוות מכין לפחות 2 חלופות ושואל את נועה במה לבחור.
@@ -8,8 +10,12 @@
 
 **איפה התוצאות:** התוכניות ויומני הריצה של 4 התרחישים נמצאים ב-[`your_solution/outputs`](your_solution/outputs).
 
-**לראות את הטיול כדף אינטרנט:** מתוך `your_solution/yourProjectCode` מריצים `python report.py s1 s2 s3 s4`, ופותחים את `pages/trip_s2.html` בלחיצה כפולה. זה בלי AI ובלי מפתחות.
+**לפתוח את דפי הטיול בלחיצה, בלי להתקין כלום:** [תרחיש 1](https://orelzabriko.github.io/QuestAcademy-Agents/your_solution/yourProjectCode/pages/trip_s1.html) | [תרחיש 2](https://orelzabriko.github.io/QuestAcademy-Agents/your_solution/yourProjectCode/pages/trip_s2.html) | [תרחיש 3](https://orelzabriko.github.io/QuestAcademy-Agents/your_solution/yourProjectCode/pages/trip_s3.html) | [תרחיש 4, השאלה לנועה](https://orelzabriko.github.io/QuestAcademy-Agents/your_solution/yourProjectCode/pages/trip_s4.html) | [הבחירה של נועה](https://orelzabriko.github.io/QuestAcademy-Agents/your_solution/yourProjectCode/pages/final_trip_s4.html)
+
+**ליצור את הדפים בעצמכם:** מתוך `your_solution/yourProjectCode` מריצים `python report.py s1 s2 s3 s4`, ופותחים את `pages/trip_s2.html` בלחיצה כפולה. זה בלי AI ובלי מפתחות.
 
 **נועה מחליטה:** בתרחיש 4 אין תוכנית שעומדת בכל הכללים, ולכן הצוות מציע 3 חלופות ושואל את נועה. `python choose.py s4` מציג את השאלה, ו-`python choose.py s4 ETH` שומר את הבחירה באילת כטיול הסופי.
 
 ![דף הטיול של תרחיש 2](your_solution/yourProjectCode/pages/page_s2.png)
+
+</div>

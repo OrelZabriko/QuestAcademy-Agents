@@ -1,3 +1,5 @@
+<div dir="rtl">
+
 # שלב 1: הסוכן היחיד
 
 ## באיזה כלי ומודל בניתם
@@ -20,3 +22,5 @@ violated_constraints, 2 alternatives and a question_for_human.
 
 ## על אילו תרחישים הרצתם
 "סוף שבוע עמוס" (s2) ו"האותיות הקטנות" (s3).
+
+</div>
