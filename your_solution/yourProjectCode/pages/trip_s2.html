@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5 ימים באילת</title>
+<style>
+:root {
+  --blue: #2340c7; --deep: #16267d; --pale: #eef1ff; --ink: #14172b; --soft: #5a5f7a;
+  --red: #c8321f; --blush: #ffece8; --line: #d9ddf0;
+  color-scheme: light;
+}
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: #fff; color: var(--ink); font: 16px/1.5 "Segoe UI", Arial, sans-serif; }
+h1, h2, h3, h4, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+.wrap, main, .team > div { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+
+header { background: var(--blue); color: #fff; padding: 44px 0; }
+header .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; }
+h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1.1; margin: 4px 0 8px; }
+.dates { font-size: 20px; font-weight: 600; margin-bottom: 12px; }
+.ask { background: #fff; color: var(--ink); border-radius: 14px; padding: 22px 24px; }
+.ask h2 { margin: 0 0 6px; font-size: 22px; }
+
+.cost strong { display: block; font-size: 30px; line-height: 1.2; }
+header .cost strong { font-size: 54px; }
+.bar { position: relative; height: 12px; margin: 10px 0; border-radius: 6px; background: #c9d1f7; }
+.bar i { display: block; height: 100%; border-radius: 6px; background: var(--blue); }
+.bar i.over { background: var(--red); }
+.bar b { position: absolute; top: -5px; width: 3px; height: 22px; background: var(--ink); margin-inline-start: -3px; }
+header .bar { background: #4a63da; }
+header .bar i { background: #fff; }
+header .bar b { background: #ffc9bf; }
+
+main { padding-bottom: 48px; }
+h2 { font-size: 26px; margin: 40px 0 14px; }
+main > h3 { margin: 14px 0 6px; }
+small { font-weight: 400; color: var(--soft); font-size: 15px; }
+
+.days { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+.day h3 { font-size: 20px; padding-bottom: 6px; border-bottom: 3px solid var(--blue); margin-bottom: 10px; }
+.stop { padding: 10px 12px; border-radius: 10px; margin-bottom: 8px; background: var(--pale); font-size: 14px; }
+.stop h4 { font-size: 15px; line-height: 1.3; }
+.time { font-weight: 700; }
+.price { color: var(--soft); }
+.stop.travel { background: var(--deep); color: #fff; }
+.stop.travel .price { color: #cdd5ff; }
+.stop.nature { background: #ddf3e2; }
+.stop.food { background: #fff0cf; }
+.stop.nightlife { background: #ead9fb; }
+.stop.relax { background: #d8f1f6; }
+.stop.culture { background: #ffe0da; }
+
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: start; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+
+.people, .options { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+article { border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+article h3 { font-size: 22px; margin-bottom: 8px; }
+article h4 { margin: 14px 0 4px; }
+article.out { background: var(--blush); }
+.facts li { position: relative; padding-inline-start: 26px; margin-bottom: 6px; }
+.facts li::before { position: absolute; inset-inline-start: 0; font-weight: 700; }
+.facts .good::before { content: "✓"; color: var(--blue); }
+.facts .warn::before { content: "✗"; color: var(--red); }
+.people { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.checks .facts { columns: 280px 3; margin-top: 8px; }
+.tradeoff { background: var(--blush); border-radius: 10px; padding: 10px 12px; margin-top: 10px; }
+.keeps { margin-top: 12px; color: var(--soft); font-size: 15px; }
+.blocked { list-style: disc; padding-inline-start: 22px; }
+
+details { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 4px; }
+summary { cursor: pointer; font-size: 18px; font-weight: 600; padding: 10px 0; }
+
+.team { background: var(--pale); padding: 8px 0 48px; }
+.vetoes li { display: grid; grid-template-columns: 150px 1fr auto; gap: 16px; background: #fff; border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
+.vetoes h3 { font-size: 16px; color: var(--red); }
+.log { font-size: 14px; }
+
+@media (max-width: 700px) {
+  header .wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .days { grid-template-columns: minmax(0, 1fr); }
+  .vetoes li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
+@media print { header, .stop, .team { print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div><p>תרחיש 2: סוף שבוע עמוס</p><h1>5 ימים באילת</h1>
+<p class="dates">11 עד 15 במרץ 2027, 5 מטיילים</p><p>הפעם הטיול נמשך על פני סוף שבוע, והתקציב צמוד יותר. איתי רוצה לצאת בערב, נועה רוצה שקט, ורן לא יכול לעבור את התקרה שלו.</p></div>
+<div class="cost"><strong>16,625 ₪</strong><div class="bar"><i class="" style="width:95.0%"></i><b style="inset-inline-start:100.0%"></b></div><span>מתוך 17,500 ₪. נשארו 875 ₪</span></div>
+</div></header>
+<main><h2>יום אחרי יום</h2><div class="days"><section class="day"><h3>חמישי <small>11.3</small></h3><ul><li class="stop travel"><span class="time"><bdi dir="ltr">07:30–08:25</bdi></span><h4>טיסה פנימית תל אביב לאילת (בוקר)</h4><p>כולם</p><p class="price">280 ₪ לאדם</p></li><li class="stop relax"><span class="time"><bdi dir="ltr">10:00–12:00</bdi></span><h4>ספא ובריכת מים מינרליים</h4><p>כולם</p><p class="price">160 ₪ לאדם</p></li><li class="stop food"><span class="time"><bdi dir="ltr">12:00–13:30</bdi></span><h4>מסעדה צמחונית &quot;הפרדס&quot;</h4><p>כולם</p><p class="price">140 ₪ לאדם</p></li><li class="stop relax"><span class="time"><bdi dir="ltr">17:00–19:00</bdi></span><h4>שייט שקיעה בים סוף</h4><p>כולם</p><p class="price">120 ₪ לאדם</p></li><li class="stop nightlife"><span class="time"><bdi dir="ltr">20:30–23:30</bdi></span><h4>בר ומועדון &quot;אלמוג&quot;</h4><p>איתי</p><p class="price">90 ₪ לאדם</p></li></ul></section><section class="day"><h3>שישי <small>12.3</small></h3><ul><li class="stop nature"><span class="time"><bdi dir="ltr">08:00–13:00</bdi></span><h4>טיול ג&#x27;יפים בהרי אילת</h4><p>כולם</p><p class="price">220 ₪ לאדם</p></li><li class="stop food"><span class="time"><bdi dir="ltr">13:00–14:30</bdi></span><h4>מסעדה צמחונית &quot;הפרדס&quot;</h4><p>כולם</p><p class="price">140 ₪ לאדם</p></li><li class="stop nightlife"><span class="time"><bdi dir="ltr">21:00–23:30</bdi></span><h4>ברים בטיילת - ערב קוקטיילים</h4><p>איתי</p><p class="price">110 ₪ לאדם</p></li></ul></section><section class="day"><h3>שבת <small>13.3</small></h3><ul><li class="stop nature"><span class="time"><bdi dir="ltr">09:00–12:00</bdi></span><h4>שנורקלינג בשמורת חוף האלמוגים</h4><p>כולם</p><p class="price">45 ₪ לאדם</p></li><li class="stop nightlife"><span class="time"><bdi dir="ltr">20:30–23:30</bdi></span><h4>בר ומועדון &quot;אלמוג&quot;</h4><p>דנה, רן, יעל</p><p class="price">90 ₪ לאדם</p></li></ul></section><section class="day"><h3>ראשון <small>14.3</small></h3><ul><li class="stop culture"><span class="time"><bdi dir="ltr">09:00–11:00</bdi></span><h4>המצפה התת-ימי</h4><p>כולם חוץ מדנה</p><p class="price">95 ₪ לאדם</p></li><li class="stop food"><span class="time"><bdi dir="ltr">12:00–13:30</bdi></span><h4>מסעדה צמחונית &quot;הפרדס&quot;</h4><p>כולם</p><p class="price">140 ₪ לאדם</p></li><li class="stop nightlife"><span class="time"><bdi dir="ltr">21:00–23:30</bdi></span><h4>ברים בטיילת - ערב קוקטיילים</h4><p>דנה, רן, יעל</p><p class="price">110 ₪ לאדם</p></li></ul></section><section class="day"><h3>שני <small>15.3</small></h3><ul><li class="stop food"><span class="time"><bdi dir="ltr">12:00–13:30</bdi></span><h4>מסעדה צמחונית &quot;הפרדס&quot;</h4><p>כולם</p><p class="price">140 ₪ לאדם</p></li><li class="stop travel"><span class="time"><bdi dir="ltr">19:30–20:25</bdi></span><h4>טיסה פנימית אילת לתל אביב (ערב)</h4><p>כולם</p><p class="price">280 ₪ לאדם</p></li></ul></section></div><h2>איפה ישנים</h2><div class="scroll"><table class="hotels"><tr><th>נועה, דנה</th><td>מלון &quot;ים סוף&quot; - ריזורט שקט על החוף</td><td>חדר זוגי</td><td>0 מדרגות</td><td>3,600 ₪ ל-4 לילות</td></tr><tr><th>איתי</th><td>מלון &quot;הטיילת&quot; - במרכז הבילוי</td><td>חדר ליחיד</td><td>4 מדרגות</td><td>2,000 ₪ ל-4 לילות</td></tr><tr><th>רן, יעל</th><td>אכסניית &quot;הר&quot;</td><td>חדר זוגי</td><td>24 מדרגות</td><td>1,520 ₪ ל-4 לילות</td></tr></table></div><h2>למה זה מתאים לכל אחד</h2><div class="people"><article><h3>נועה <small>3,560 ₪</small></h3><ul class="facts"><li class="good">שקט: מלון &quot;ים סוף&quot; - ריזורט שקט על החוף, ספא ובריכת מים מינרליים, שייט שקיעה בים סוף, שנורקלינג בשמורת חוף האלמוגים</li><li class="good">טבע: טיול ג&#x27;יפים בהרי אילת, שנורקלינג בשמורת חוף האלמוגים</li><li class="good">לאילת לא צריך דרכון</li></ul></article><article><h3>דנה <small>3,665 ₪</small></h3><ul class="facts"><li class="good">עד 10 מדרגות: בתוכנית של דנה יש לכל היותר 8 (שנורקלינג בשמורת חוף האלמוגים)</li><li class="good">דנה לא במקומות האלה: המצפה התת-ימי (40 מדרגות), אכסניית &quot;הר&quot; (24 מדרגות)</li><li class="good">לאילת לא צריך דרכון</li></ul></article><article><h3>איתי <small>3,960 ₪</small></h3><ul class="facts"><li class="good">חיי לילה: בר ומועדון &quot;אלמוג&quot;, ברים בטיילת - ערב קוקטיילים</li><li class="good">צמחוני: מתאים במסעדה צמחונית &quot;הפרדס&quot;</li><li class="good">לאילת לא צריך דרכון</li></ul></article><article><h3>רן <small>2,720 ₪</small></h3><ul class="facts"><li class="good">תקציב אישי: 2,720 ₪ מתוך 3,200 ₪</li><li class="good">לאילת לא צריך דרכון</li></ul></article><article><h3>יעל <small>2,720 ₪</small></h3><ul class="facts"><li class="good">לאילת לא צריך דרכון</li></ul></article></div><h2>מה נבדק</h2><p>הקוד בדק שוב את התוכנית השמורה כשהדף נוצר.</p><div class="checks"><ul class="facts"><li class="good">תקציב הקבוצה</li><li class="good">תקציב אישי</li><li class="good">המחיר חושב נכון</li><li class="good">היעד מותר</li><li class="good">כולם נוסעים</li><li class="good">דרכונים ומסמכים</li><li class="good">שעות פתיחה</li><li class="good">טיסות וזמני הגעה</li><li class="good">מדרגות</li><li class="good">אוכל</li><li class="good">מיטה לכל אחד, בלי חפיפות</li></ul></div></main>
+<section class="team"><div><h2>מי אמר VETO, ולמה</h2>
+<ol class="vetoes"><li><b>סוכן החוקים</b><div><h3>פסילה של אתונה</h3><p>הדרכון של יעל בתוקף עד 20.5.2027, אבל לאתונה צריך דרכון בתוקף עד 15.6.2027</p></div><small>סבב 1</small></li></ol><details><summary>יומן הריצה המלא (8 צעדים, כמו שנשמר)</summary><div class="scroll"><table class="log"><tr><td>1</td><td>סוכן הנסיעות</td><td>הצעה</td><td dir="auto">פותח משימה ומחלק עבודה לסוכנים</td></tr><tr><td>2</td><td>סוכן החוקים</td><td>פסילה</td><td dir="auto">פסילה של אתונה: passport of yael expires 2027-05-20, but ATH needs it valid until 2027-06-15</td></tr><tr><td>3</td><td>סוכן החוקים</td><td>אישור</td><td dir="auto">יעדים מותרים: אילת, לונדון</td></tr><tr><td>4</td><td>סוכן המסלול</td><td>הצעה</td><td dir="auto">הצעה לטיול: אילת, עלות 16,625 ש&quot;ח</td></tr><tr><td>5</td><td>סוכן החוקים</td><td>אישור</td><td dir="auto">התוכנית עומדת בכל החוקים</td></tr><tr><td>6</td><td>סוכן התקציב</td><td>אישור</td><td dir="auto">התוכנית בתוך התקציב</td></tr><tr><td>7</td><td>סוכן הנגישות</td><td>אישור</td><td dir="auto">כל מטייל יכול להשתתף בכל מה ששובץ לו</td></tr><tr><td>8</td><td>סוכן הנסיעות</td><td>אישור</td><td dir="auto">כל הסוכנים אישרו, התוכנית מוכנה: אילת, עלות 16,625 ש&quot;ח</td></tr></table></div></details>
+</div></section>
+</body>
+</html>

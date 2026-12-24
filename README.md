@@ -7,3 +7,9 @@
 **איך מריצים:** מתקינים עם `pip install -r requirements.txt` (הגרסאות בקובץ קבועות, כדי שיותקנו אותן ספריות שאיתן בדקתי את הפרויקט), מעתיקים את `.env.example` ל-`.env` וממלאים מפתחות, ומריצים `python main.py s1 s2 s3 s4` מתוך `your_solution/yourProjectCode` (אפשר גם תרחיש אחד). ההוראות המלאות ל-Windows, Mac ו-Linux נמצאות [ב-README של הקוד](your_solution/yourProjectCode/README.md).
 
 **איפה התוצאות:** התוכניות ויומני הריצה של 4 התרחישים נמצאים ב-[`your_solution/outputs`](your_solution/outputs).
+
+**לראות את הטיול כדף אינטרנט:** מתוך `your_solution/yourProjectCode` מריצים `python report.py s1 s2 s3 s4`, ופותחים את `pages/trip_s2.html` בלחיצה כפולה. זה בלי AI ובלי מפתחות.
+
+**נועה מחליטה:** בתרחיש 4 אין תוכנית שעומדת בכל הכללים, ולכן הצוות מציע 3 חלופות ושואל את נועה. `python choose.py s4` מציג את השאלה, ו-`python choose.py s4 ETH` שומר את הבחירה באילת כטיול הסופי.
+
+![דף הטיול של תרחיש 2](your_solution/yourProjectCode/pages/page_s2.png)

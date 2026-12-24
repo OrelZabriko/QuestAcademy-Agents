@@ -1,0 +1,80 @@
+:root {
+  --blue: #2340c7; --deep: #16267d; --pale: #eef1ff; --ink: #14172b; --soft: #5a5f7a;
+  --red: #c8321f; --blush: #ffece8; --line: #d9ddf0;
+  color-scheme: light;
+}
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: #fff; color: var(--ink); font: 16px/1.5 "Segoe UI", Arial, sans-serif; }
+h1, h2, h3, h4, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+.wrap, main, .team > div { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+
+header { background: var(--blue); color: #fff; padding: 44px 0; }
+header .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; }
+h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1.1; margin: 4px 0 8px; }
+.dates { font-size: 20px; font-weight: 600; margin-bottom: 12px; }
+.ask { background: #fff; color: var(--ink); border-radius: 14px; padding: 22px 24px; }
+.ask h2 { margin: 0 0 6px; font-size: 22px; }
+
+.cost strong { display: block; font-size: 30px; line-height: 1.2; }
+header .cost strong { font-size: 54px; }
+.bar { position: relative; height: 12px; margin: 10px 0; border-radius: 6px; background: #c9d1f7; }
+.bar i { display: block; height: 100%; border-radius: 6px; background: var(--blue); }
+.bar i.over { background: var(--red); }
+.bar b { position: absolute; top: -5px; width: 3px; height: 22px; background: var(--ink); margin-inline-start: -3px; }
+header .bar { background: #4a63da; }
+header .bar i { background: #fff; }
+header .bar b { background: #ffc9bf; }
+
+main { padding-bottom: 48px; }
+h2 { font-size: 26px; margin: 40px 0 14px; }
+main > h3 { margin: 14px 0 6px; }
+small { font-weight: 400; color: var(--soft); font-size: 15px; }
+
+.days { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+.day h3 { font-size: 20px; padding-bottom: 6px; border-bottom: 3px solid var(--blue); margin-bottom: 10px; }
+.stop { padding: 10px 12px; border-radius: 10px; margin-bottom: 8px; background: var(--pale); font-size: 14px; }
+.stop h4 { font-size: 15px; line-height: 1.3; }
+.time { font-weight: 700; }
+.price { color: var(--soft); }
+.stop.travel { background: var(--deep); color: #fff; }
+.stop.travel .price { color: #cdd5ff; }
+.stop.nature { background: #ddf3e2; }
+.stop.food { background: #fff0cf; }
+.stop.nightlife { background: #ead9fb; }
+.stop.relax { background: #d8f1f6; }
+.stop.culture { background: #ffe0da; }
+
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: start; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+
+.people, .options { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+article { border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+article h3 { font-size: 22px; margin-bottom: 8px; }
+article h4 { margin: 14px 0 4px; }
+article.out { background: var(--blush); }
+.facts li { position: relative; padding-inline-start: 26px; margin-bottom: 6px; }
+.facts li::before { position: absolute; inset-inline-start: 0; font-weight: 700; }
+.facts .good::before { content: "✓"; color: var(--blue); }
+.facts .warn::before { content: "✗"; color: var(--red); }
+.people { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.checks .facts { columns: 280px 3; margin-top: 8px; }
+.tradeoff { background: var(--blush); border-radius: 10px; padding: 10px 12px; margin-top: 10px; }
+.keeps { margin-top: 12px; color: var(--soft); font-size: 15px; }
+.blocked { list-style: disc; padding-inline-start: 22px; }
+
+details { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 4px; }
+summary { cursor: pointer; font-size: 18px; font-weight: 600; padding: 10px 0; }
+
+.team { background: var(--pale); padding: 8px 0 48px; }
+.vetoes li { display: grid; grid-template-columns: 150px 1fr auto; gap: 16px; background: #fff; border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
+.vetoes h3 { font-size: 16px; color: var(--red); }
+.log { font-size: 14px; }
+
+@media (max-width: 700px) {
+  header .wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .days { grid-template-columns: minmax(0, 1fr); }
+  .vetoes li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
+@media print { header, .stop, .team { print-color-adjust: exact; } }
